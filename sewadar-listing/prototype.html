@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="prototype-version" content="v1.5 · 06 Dec 2026">
+<title>Sewadar Listing — Prototype v1.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Styled to match the live SRS application (Sewa Summary screen, Nov 2026): light-grey sidebar, maroon accent, Roboto. */
+:root{
+  --srs-primary:#8B1A14; --srs-primary-dark:#6F130E; --srs-primary-tint:#F3E1E1;
+  --srs-bg:#F6F7F9; --srs-surface:#FFFFFF; --srs-border:#E3E5E8; --srs-border-light:#EEF0F2; --srs-row-hover:#F3F7FC;
+  --srs-text:#1F2933; --srs-text-2:#5F6B7A; --srs-text-3:#9AA3AE;
+  --srs-blue:#475569; --srs-blue-bg:#F1F5F9; --srs-green:#2E7D4F; --srs-green-bg:#EEF7F1; --srs-green-badge-bg:#EEF7F1;
+  --srs-amber:#92400E; --srs-amber-bg:#FFF8E6; --srs-red:#B42318; --srs-red-bg:#FDF0EE; --srs-info:#1E40AF; --srs-info-bg:#EEF3FF;
+  --srs-grey:#6B7280; --srs-grey-bg:#F4F5F7;
+  --srs-font:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--srs-bg);color:var(--srs-text);font:400 14px/1.45 var(--srs-font)}
+.app{display:flex;min-height:100vh}
+/* ---- Sidebar ---- */
+.side{width:244px;flex:0 0 244px;background:#F5F5F5;border-right:1px solid var(--srs-border);display:flex;flex-direction:column}
+.brand{background:#E9E9E9;border-bottom:3px solid var(--srs-primary);padding:22px 16px 20px;text-align:center}
+.brand .logo{width:38px;height:44px;margin:0 auto 14px;border:2px solid var(--srs-primary);display:flex;align-items:center;justify-content:center;color:var(--srs-primary);font:700 13px/1 Georgia,serif;letter-spacing:.5px;background:#fff}
+.brand .nm{font-weight:500;font-size:12.5px;letter-spacing:.4px}
+.brand .pd{font-size:11px;color:var(--srs-text-2);margin-top:8px;letter-spacing:.4px}
+.menu{padding:14px 10px;flex:1}
+.mi{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:4px;color:#3A4350;font-weight:500;font-size:13.5px;cursor:default}
+.mi svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mi .chev{margin-left:auto;width:12px;height:12px;flex:0 0 12px;color:var(--srs-text-3)}
+.mi.open{background:var(--srs-primary-tint);color:var(--srs-primary)}
+.mi.open .chev{color:var(--srs-primary)}
+.sub{margin:2px 0 6px 6px}
+.sub a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:4px;color:#3A4350;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer}
+.sub a:hover{background:#ECECEC}
+.sub a.active{background:var(--srs-primary-tint);color:var(--srs-primary)}
+.new-tag{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--srs-primary);border-radius:3px;padding:1px 5px}
+/* ---- Main ---- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{background:#FAFAFB;border-bottom:1px solid var(--srs-border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar h1{font-size:19px;font-weight:500;margin:0}
+.role-pick{display:flex;align-items:center;gap:8px}
+.role-pick .l{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--srs-text-3);font-weight:700}
+.role-pick select{max-width:290px;border:0;background:transparent;font:400 14px var(--srs-font);color:var(--srs-text);cursor:pointer;padding:4px}
+.srs-content{padding:18px 20px}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.row-flex{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.muted{color:var(--srs-text-2)} .tiny{font-size:11.5px}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.hidden{display:none !important}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.srs-table .acts{flex-wrap:nowrap;gap:2px}
+.srs-table td.mono{white-space:nowrap}
+/* Cards, filter bar, chips */
+.srs-card{background:var(--srs-surface);border:1px solid var(--srs-border-light);border-radius:6px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.srs-card h3{font-size:14px;font-weight:500;margin:0 0 14px}
+.fbar .lbl{color:var(--srs-text-2);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.chipf{border:1px solid var(--srs-border);background:#fff;border-radius:16px;padding:4px 12px;font-size:12px;color:#3A4350}
+.legend{margin-left:auto;display:flex;gap:16px;font-size:12px;color:var(--srs-text-2)}
+.legend i{display:inline-block;width:3px;height:12px;margin-right:6px;vertical-align:-1px}
+/* Buttons */
+.srs-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:4px;border:1px solid var(--srs-primary);font:500 13.5px var(--srs-font);background:var(--srs-primary);color:#fff;cursor:pointer;white-space:nowrap}
+.srs-btn:hover{background:var(--srs-primary-dark)}
+.srs-btn.outline{background:#fff;color:var(--srs-text);border-color:var(--srs-border)}
+.srs-btn.outline:hover{background:#F4F5F7}
+.srs-btn.small{padding:5px 10px;font-size:12.5px}
+.srs-btn.red{background:var(--srs-red);border-color:var(--srs-red)}
+.srs-btn:disabled{background:#E5E7EB;border-color:#E5E7EB;color:var(--srs-text-3);cursor:not-allowed}
+.srs-link-danger{color:var(--srs-primary);background:none;border:0;font:500 13.5px var(--srs-font);cursor:pointer;padding:6px 4px}
+.icon-btn{background:none;border:0;padding:5px;border-radius:4px;cursor:pointer;color:#2B3440;display:inline-flex}
+.icon-btn:hover{background:#ECEEF1}
+.icon-btn:disabled{color:#C5CAD1;cursor:not-allowed;background:none}
+.icon-btn svg{width:17px;height:17px;fill:currentColor}
+/* Inputs */
+.srs-input,.srs-select{padding:7px 10px;border:1px solid var(--srs-border);border-radius:4px;font:400 13.5px var(--srs-font);background:#fff;color:var(--srs-text)}
+.srs-input:focus,.srs-select:focus{outline:none;border-color:var(--srs-primary)}
+.srs-field label{display:block;font-size:12.5px;font-weight:500;color:#3A4350;margin-bottom:5px}
+.srs-field .srs-input,.srs-field .srs-select{width:100%}
+.srs-input[readonly],.srs-input:disabled,.srs-select:disabled{background:var(--srs-grey-bg);color:var(--srs-text-2)}
+.err{color:var(--srs-red);font-size:11.5px;margin-top:3px;min-height:14px}
+/* Table */
+.tbl-card{padding:0;overflow:hidden}
+.srs-table-wrap{overflow-x:auto}
+.srs-table{width:100%;min-width:980px;border-collapse:collapse}
+.srs-table th{text-align:left;padding:13px 12px;border-bottom:2px solid var(--srs-border);font-size:13px;font-weight:700;color:var(--srs-text);white-space:nowrap}
+.srs-table td{padding:12px;border-bottom:1px solid var(--srs-border-light);vertical-align:middle;font-size:13.5px}
+.srs-table tbody tr:hover{background:var(--srs-row-hover)}
+.srs-table tr.srs-row td:first-child{box-shadow:inset 3px 0 0 #E0A030}
+.srs-empty{text-align:center;color:var(--srs-text-2);padding:36px}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 0;color:var(--srs-text-2);font-size:13px}
+.pager .pg{display:flex;gap:4px}
+.pager .pg span{border:1px solid var(--srs-border);border-radius:3px;padding:5px 10px;background:#fff;color:var(--srs-text-3)}
+.pager .pg span.on{background:var(--srs-primary);border-color:var(--srs-primary);color:#fff;font-weight:500}
+/* Badges */
+.srs-badge{display:inline-block;padding:3px 9px;border-radius:12px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.srs-badge.assigned{color:var(--srs-amber);background:var(--srs-amber-bg)}
+.srs-badge.closed{color:var(--srs-grey);background:var(--srs-grey-bg)}
+.srs-badge.in-progress{color:var(--srs-info);background:var(--srs-info-bg)}
+.srs-badge.yet-to-start{color:var(--srs-text-2);background:var(--srs-border-light)}
+.srs-badge.held{color:var(--srs-green);background:var(--srs-green-bg)}
+.srs-badge.primary{color:var(--srs-primary);background:var(--srs-primary-tint)}
+/* Listing toolbar, advanced search, print */
+.bi{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.srs-btn.outline.on{border-color:var(--srs-primary);color:var(--srs-primary);background:var(--srs-primary-tint)}
+.srs-btn .cnt{background:var(--srs-primary);color:#fff;border-radius:10px;font-size:11px;padding:0 6px;line-height:16px}
+.adv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--srs-border-light);align-items:end}
+.adv-btns{display:flex;gap:8px;justify-content:flex-end;grid-column:-2/-1}
+.srs-table th.sortable{cursor:pointer;user-select:none}
+.srs-table th.sortable:hover{color:var(--srs-primary)}
+.srs-table th .sa{margin-left:5px;font-size:9px;color:var(--srs-text-3);vertical-align:1px}
+.srs-table th.sortable.on,.srs-table th.sortable.on .sa{color:var(--srs-primary)}
+.cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:2px}
+.cmp th{text-align:left;font-weight:500;color:var(--srs-text-2);padding:5px 8px;border-bottom:1px solid var(--srs-border)}
+.cmp td{padding:5px 8px;border-bottom:1px solid var(--srs-border-light)}
+.cmp tr.bad td{color:var(--srs-red);font-weight:500}
+.lnk{color:var(--srs-primary);cursor:pointer;text-decoration:underline}
+.pager .pg span.go{cursor:pointer;color:var(--srs-text)} .pager .pg span.off{opacity:.5}
+.print-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1200;overflow-y:auto;padding:28px 16px}
+.print-pg{background:#fff;max-width:980px;margin:0 auto;padding:28px 32px;border-radius:6px;color:#000}
+.pr-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
+.pr-t{font-size:16px;font-weight:700} .pr-s{font-size:12px;color:#333}
+.pr-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.pr-tbl th,.pr-tbl td{border:1px solid #999;padding:5px 7px;text-align:left}
+.pr-tbl th{background:#F1F1F1}
+.print-actions{margin-top:18px;text-align:center}
+@media(max-width:1100px){.adv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+  body>*:not(#print-overlay){display:none !important}
+  .print-ov{position:static;background:none;padding:0;overflow:visible}
+  .print-pg{max-width:none;padding:0;border-radius:0}
+  .print-actions{display:none !important}
+}
+/* Notes */
+.note{border:1px solid var(--srs-border);border-left:3px solid var(--srs-amber);background:var(--srs-amber-bg);color:var(--srs-amber);border-radius:4px;padding:9px 12px;margin-bottom:14px;font-size:12.5px}
+.note.info{border-left-color:var(--srs-blue);background:var(--srs-blue-bg);color:var(--srs-blue)}
+.note.red{border-left-color:var(--srs-red);background:var(--srs-red-bg);color:var(--srs-red)}
+.note.green{border-left-color:var(--srs-green);background:var(--srs-green-bg);color:var(--srs-green)}
+/* Modal + toast */
+.srs-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:1000}
+.srs-modal{background:#fff;border-radius:6px;max-width:480px;width:92%;padding:20px}
+.srs-modal.wide{max-width:760px;max-height:88vh;overflow-y:auto}
+.srs-modal .footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.srs-toast{position:fixed;top:18px;right:18px;z-index:1100;background:#fff;border:1px solid var(--srs-border);border-left:3px solid var(--srs-green);padding:12px 14px;border-radius:4px;font-size:13.5px;font-weight:500;box-shadow:0 4px 12px rgba(16,24,40,.12);max-width:420px}
+.srs-toast.warning{border-left-color:var(--srs-amber)} .srs-toast.info{border-left-color:var(--srs-blue)} .srs-toast.error{border-left-color:var(--srs-red)}
+/* Form pop-up (centred modal), the pattern used for forms across the application */
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900;opacity:0;pointer-events:none;transition:opacity .15s}
+.drawer-bg.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(940px,96vw);max-height:94vh;background:var(--srs-bg);z-index:901;display:none;flex-direction:column;border-radius:6px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.drawer.show{display:flex}
+.drawer-head{background:#fff;border-bottom:3px solid var(--srs-primary);padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.drawer-head .t{font-size:16px;font-weight:500}
+.drawer-x{background:none;border:0;font-size:18px;cursor:pointer;color:var(--srs-text-2)}
+.drawer-body{padding:14px 20px;overflow-y:auto;flex:1}
+.drawer-foot{background:#fff;border-top:1px solid var(--srs-border);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px}
+.g4 .s2{grid-column:span 2}
+.g-chk{display:grid;grid-template-columns:1fr 1.15fr 1fr .9fr auto;gap:0 14px;align-items:end}
+.kv.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.form-card{padding:14px 18px;margin-bottom:10px}
+.form-card .err{min-height:13px;margin-top:2px}
+.foot-note{flex:1;font-size:11.5px;color:var(--srs-text-2);text-align:right;padding:0 6px}
+.try{font-size:11.5px;color:var(--srs-text-3);line-height:1.6}
+.try summary{cursor:pointer}
+@media(max-width:820px){.g4,.kv.k4{grid-template-columns:1fr 1fr}.g-chk{grid-template-columns:1fr 1fr}.g-chk .srs-btn{grid-column:1/-1;margin-top:10px}.foot-note{display:none}}
+.sec-h{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--srs-text-2);margin:0 0 12px;padding-left:9px;border-left:3px solid var(--srs-primary)}
+.lock-tag{font-weight:500;text-transform:none;letter-spacing:0;color:var(--srs-text-3);margin-left:6px}
+.lockable.locked{opacity:.55}
+.match{border:1px solid var(--srs-border);border-radius:6px;padding:14px 16px}
+.step-no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--srs-primary);color:#fff;font-size:11.5px;font-weight:700;margin-right:8px}
+.step-no.done{background:var(--srs-green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.grid2 .full{grid-column:1/-1}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.kv .k,.klabel{font-size:11.5px;font-weight:500;color:var(--srs-text-2);margin-bottom:2px}
+.gr-big{font:700 24px var(--srs-font);letter-spacing:1px;margin:4px 0 2px}
+.hint{font-size:11.5px;color:var(--srs-text-3);margin-top:10px;line-height:1.6}
+@media(max-width:900px){.side{display:none}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SRS</div><div class="nm">SEWA REPORTING SYSTEM</div><div class="pd">PERIOD: LEAN</div></div>
+    <nav class="menu">
+      <div class="mi "><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><path d="M3 19h18"/></svg><span>Dashboard</span></div>
+      <div class="mi "><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 12h8M8 15h5"/></svg><span>Masters</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="mi open"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><path d="M15.5 14.2c2.6.2 5 1.800 5 4.300"/></svg><span>Sewa Management</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></div>
+      <div class="sub">
+        <a id="mi-summary" onclick="showPage('summary')">Sewa Summary</a>
+        <a id="mi-reg" onclick="showPage('reg')">Sewadar Listing <span class="new-tag">New</span></a>
+      </div>
+      <div class="mi "><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5"/><circle cx="17" cy="16" r="2.5"/><path d="M17 12v1.500M17 18.500V20M13.500 16H15M19 16h1.500"/></svg><span>Central Repository</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="mi "><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="2.5"/><circle cx="5.5" cy="10" r="2"/><circle cx="18.500" cy="10" r="2"/><path d="M7 19c0-2.500 2.200-4.500 5-4.500s5 2 5 4.500"/></svg><span>Satsang Data Management</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="mi "><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c0-3.500 3.200-6 7-6s7 2.500 7 6"/></svg><span>Old &amp; Infirm Sangat</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="mi "><svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 19h14"/></svg><span>Construction</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="mi "><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c0-3.500 3.200-6 7-6s7 2.500 7 6"/></svg><span>User Management</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="mi "><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M10 10v9"/></svg><span>Reports &amp; Analytics</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="mi "><svg viewBox="0 0 24 24"><path d="M19 12H6M11 7l-5 5 5 5"/></svg><span>Older SRS Version</span></div>
+    </nav>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="page-title">Sewadar Listing</h1>
+      <div class="role-pick"><span class="l">Prototype · logged in as</span>
+        <select id="role-sel" onchange="setRole(this.value)">
+          <option value="sp">Karnal (C) — Satsang Place</option>
+          <option value="ahq">Karnal — Area Office (AHQ)</option>
+          <option value="live">Raipur (C) — Satsang Place · State where badges are made in the application</option>
+        </select></div>
+    </div>
+    <div class="srs-content"><div id="view"></div></div>
+  </div>
+</div>
+
+<div class="drawer-bg" id="drawer-bg" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><div class="t" id="drawer-title"></div><button class="drawer-x" onclick="closeDrawer()" title="Close">✕</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-foot" id="drawer-foot"></div>
+</div>
+
+<div class="srs-overlay hidden" id="confirm">
+  <div class="srs-modal" style="max-width:480px">
+    <h3 id="cf-title" style="font-size:14px;margin:0 0 8px"></h3>
+    <div id="cf-body" class="muted"></div>
+    <div class="footer"><button class="srs-btn outline" id="cf-cancel" onclick="closeConfirm()">Cancel</button><button class="srs-btn red" id="cf-ok">Confirm</button></div>
+  </div>
+</div>
+<div class="srs-overlay hidden" id="nr" onclick="if(event.target===this)closeNR()">
+  <div class="srs-modal wide">
+    <h3 style="font-size:14px;margin:0 0 4px">How these sewadars appear on a Nominal Roll</h3>
+    <div class="muted tiny" style="margin-bottom:12px">Sample view of the sewadar rows only. The printed format of the Nominal Roll does not change.</div>
+    <div id="nr-body"></div>
+    <div class="footer"><button class="srs-btn outline" onclick="closeNR()">Close</button></div>
+  </div>
+</div>
+<div class="srs-overlay hidden" id="clash" style="z-index:1050">
+  <div class="srs-modal wide" style="max-width:700px">
+    <h3 style="font-size:15px;margin:0 0 10px">Number already on record</h3>
+    <div id="clash-body"></div>
+    <div class="footer" id="clash-foot"></div>
+  </div>
+</div>
+<div class="print-ov hidden" id="print-overlay" onclick="if(event.target===this)closePrint()"><div class="print-pg" id="print-pg"></div></div>
+<div id="toast" class="srs-toast hidden"></div>
+
+<script>
+// ====================== SAMPLE DATA (fictional) ======================
+// Stands in for the BMS sewadar database.
+// id     : BMS ID, issued in the background to every sewadar entered here, whether or not a badge is held.
+// badge  : number on a printed badge the sewadar already holds, typed in by the user (optional). Sample format only.
+// issued : true when the badge has been made through the BMS application itself (the BMS ID is then the badge number).
+// src    : 'EXISTING' = already on record before this screen; 'SRS' = entered through this screen.
+// nr     : where the sewadar is currently used on a Nominal Roll (null = not used).
+let bms=[
+ {id:'HRG000101',badge:'2104417',nm:'HARJIT SINGH',father:'Gurmukh Singh',sex:'M',dob:'1978-03-12',a4:'4821',colony:'Model Town',city:'Karnal',mob:'98120 44110',centre:'Karnal (C)',area:'Karnal',src:'EXISTING',nr:{status:'Submitted',token:'KNL/HR/201/014/2026'}},
+ {id:'HRG000102',badge:'2104418',nm:'RAJINDER KUMAR',father:'Om Parkash',sex:'M',dob:'1969-11-02',a4:'7730',colony:'Sector 13',city:'Karnal',mob:'94160 21877',centre:'Karnal (C)',area:'Karnal',src:'EXISTING',nr:null},
+ {id:'HRL000061',badge:'2107732',nm:'SUNITA RANI',father:'Ram Lal',husband:'Rajinder Kumar',sex:'F',dob:'1974-06-25',a4:'1904',colony:'Sector 13',city:'Karnal',mob:'94160 21878',centre:'Karnal (C)',area:'Karnal',src:'EXISTING',nr:{status:'Draft',token:'KNL/HR/201/016/2026'}},
+ {id:'HRG000103',badge:'2104455',nm:'SATISH KUMAR',father:'Ram Kishan',sex:'M',dob:'1985-01-19',a4:'5562',colony:'Prem Nagar',city:'Karnal',mob:'98960 30412',centre:'Karnal (C)',area:'Karnal',src:'EXISTING',nr:null},
+ {id:'HRL000062',badge:'2107760',nm:'KAMLESH DEVI',father:'Hari Chand',husband:'Satish Kumar',sex:'F',dob:'1988-09-07',a4:'3317',colony:'Prem Nagar',city:'Karnal',mob:'98960 30413',centre:'Karnal (C)',area:'Karnal',src:'EXISTING',nr:null},
+ {id:'HRG000451',badge:'2109981',nm:'MANDEEP SINGH',father:'Balwinder Singh',sex:'M',dob:'2001-04-30',a4:'8846',colony:'Ram Nagar',city:'Karnal',mob:'70150 66201',centre:'Karnal (C)',area:'Karnal',src:'SRS',nr:{status:'Submitted',token:'KNL/HR/201/014/2026'}},
+ {id:'HRL000212',badge:'',nm:'POOJA SHARMA',father:'Mahesh Sharma',sex:'F',dob:'1998-12-14',a4:'2290',colony:'Sadar Bazar',city:'Karnal',mob:'82950 17340',centre:'Karnal (C)',area:'Karnal',src:'SRS',nr:{status:'Draft',token:'KNL/HR/201/016/2026'}},
+ {id:'HRG000452',badge:'',nm:'VIKRAM CHAUHAN',father:'Surender Chauhan',sex:'M',dob:'1993-07-08',a4:'6105',colony:'Char Chaman',city:'Karnal',mob:'99910 52286',centre:'Karnal (C)',area:'Karnal',src:'SRS',nr:null},
+ {id:'HRG000131',badge:'2105103',nm:'DALBIR SINGH',father:'Jagat Singh',sex:'M',dob:'1971-02-21',a4:'9043',colony:'Main Bazar',city:'Gharaunda',mob:'94661 80025',centre:'Gharaunda',area:'Karnal',src:'EXISTING',nr:null},
+ {id:'HRL000075',badge:'2107811',nm:'SAROJ BALA',father:'Prem Chand',husband:'Dalbir Singh',sex:'F',dob:'1976-08-16',a4:'4478',colony:'Main Bazar',city:'Gharaunda',mob:'94661 80026',centre:'Gharaunda',area:'Karnal',src:'EXISTING',nr:null},
+ {id:'HRG000453',badge:'',nm:'ROHIT KUMAR',father:'Naresh Kumar',sex:'M',dob:'2004-10-03',a4:'1582',colony:'Railway Road',city:'Gharaunda',mob:'81680 43397',centre:'Gharaunda',area:'Karnal',src:'SRS',nr:null},
+ {id:'HRG000144',badge:'2105240',nm:'JASWANT SINGH',father:'Kartar Singh',sex:'M',dob:'1966-05-11',a4:'7216',colony:'GT Road',city:'Nilokheri',mob:'98130 77642',centre:'Nilokheri',area:'Karnal',src:'EXISTING',nr:null},
+ {id:'HRL000081',badge:'2107850',nm:'BIMLA DEVI',father:'Mohan Lal',husband:'Jaswant Singh',sex:'F',dob:'1970-03-29',a4:'3859',colony:'GT Road',city:'Nilokheri',mob:'98130 77643',centre:'Nilokheri',area:'Karnal',src:'EXISTING',nr:null},
+ // another Area: never listed for Karnal, but BMS checks against it
+ {id:'HRG000310',badge:'2106120',nm:'ANIL GUPTA',father:'Shiv Kumar Gupta',sex:'M',dob:'1982-09-09',a4:'6027',colony:'Model Town',city:'Panipat',mob:'90340 11560',centre:'Panipat (C)',area:'Panipat',src:'EXISTING',nr:null},
+ // a State where the BMS application is live: badges are made in BMS, so the BMS ID itself is the badge number
+ {id:'CGG000031',badge:'',issued:true,nm:'DINESH VERMA',father:'Ramesh Verma',sex:'M',dob:'1980-07-15',a4:'3340',colony:'Shankar Nagar',city:'Raipur',mob:'98930 00112',centre:'Raipur (C)',area:'Raipur',src:'EXISTING',nr:null},
+ {id:'CGL000014',badge:'',issued:true,nm:'REKHA SAHU',father:'Bhagwat Sahu',husband:'Mukesh Sahu',sex:'F',dob:'1986-02-03',a4:'5518',colony:'Tatibandh',city:'Raipur',mob:'98930 00127',centre:'Raipur (C)',area:'Raipur',src:'EXISTING',nr:null},
+ {id:'CGG000092',badge:'',nm:'TARUN SAHU',father:'Mukesh Sahu',sex:'M',dob:'2006-11-20',a4:'7702',colony:'Tatibandh',city:'Raipur',mob:'98930 00143',centre:'Raipur (C)',area:'Raipur',src:'SRS',nr:null}
+];
+const AREA_CENTRES=['Karnal (C)','Gharaunda','Nilokheri','Assandh'];
+const CENTRE_CITY={'Karnal (C)':'Karnal','Gharaunda':'Gharaunda','Nilokheri':'Nilokheri','Assandh':'Assandh','Raipur (C)':'Raipur'};
+const ROLES={
+  sp:{centre:'Karnal (C)',areaName:'Karnal',code:'HR'},
+  ahq:{area:'Karnal',areaName:'Karnal',code:'HR'},
+  live:{centre:'Raipur (C)',areaName:'Raipur',code:'CG'}
+};
+const AGE_MIN=10, AGE_MAX=80;
+let role='sp', tab='reg', seq={HR:{G:454,L:213},CG:{G:93,L:41}}, retired=[];
+let flt={q:'',name:'',no:'',mob:'',sex:'',st:'',centre:'',a1:'',a2:''};
+
+// ====================== HELPERS ======================
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmtD(iso){const [y,m,d]=iso.split('-');return `${d}/${m}/${y}`}
+function ageOn(iso){const b=new Date(iso+'T00:00:00'),t=new Date();let a=t.getFullYear()-b.getFullYear();if(t.getMonth()<b.getMonth()||(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate()))a--;return a}
+function toast(msg,kind){const t=$('toast');t.className='srs-toast '+(kind||'');t.textContent=msg;clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.add('hidden'),3500)}
+function confirmBox(title,body,okLabel,fn){$('cf-title').textContent=title;$('cf-body').innerHTML=body;const ok=$('cf-ok');
+  if(fn){ok.classList.remove('hidden');ok.textContent=okLabel;ok.onclick=()=>{closeConfirm();fn()};$('cf-cancel').textContent='Cancel'}
+  else{ok.classList.add('hidden');$('cf-cancel').textContent='Close'}
+  $('confirm').classList.remove('hidden')}
+function closeConfirm(){$('confirm').classList.add('hidden')}
+function openDrawer(title){$('drawer-title').textContent=title;$('drawer-bg').classList.add('show');$('drawer').classList.add('show');document.body.style.overflow='hidden'}
+function closeDrawer(){$('drawer-bg').classList.remove('show');$('drawer').classList.remove('show');document.body.style.overflow='';reg=null;upd=null}
+function scope(){const r=ROLES[role];return bms.filter(s=>r.centre?s.centre===r.centre:s.area===r.area)}
+function relName(s){return s.sex==='M'?'S/o '+s.father:(s.husband?'W/o '+s.husband:'D/o '+s.father)}   // same rule applies on the printed Nominal Roll
+function fhCell(s){return esc(relName(s))}
+function fhKv(s){return `<div><div class="k">Father's Name</div>${esc(s.father)}</div>`+(s.sex==='F'?`<div><div class="k">Husband's Name</div>${s.husband?esc(s.husband):'<span class="muted">Unmarried</span>'}</div>`:'')}
+// --- One number for every sewadar under the label "GR/Badge Number" ---
+function hasBadge(s){return !!(s.badge||s.issued)}
+function dispNo(s){return s.badge||s.id}          // printed badge number where held, otherwise the BMS ID
+function badgePill(s){return hasBadge(s)?'<span class="srs-badge held">Badge held</span>':'<span class="srs-badge assigned" title="The sewadar carries a GR Number. Full details are completed when the badge is to be made.">Badge not issued</span>'}
+function nrChip(s){if(!s.nr)return '';return s.nr.status==='Submitted'?' <span class="srs-badge in-progress" title="'+s.nr.token+'">On submitted Nominal Roll</span>':' <span class="srs-badge yet-to-start" title="'+s.nr.token+'">On draft Nominal Roll</span>'}
+function badgeTaken(no,exceptId){return bms.find(s=>s.id!==exceptId&&(s.badge===no||s.id===no))}
+// Checks the optional badge number pair. Returns an error map; empty map = fine.
+function badgeErr(b1,b2,exceptId){const e={};
+  if(!b1&&!b2)return e;
+  if(!b1){e.b1='Kindly enter the badge number here as well.';return e}
+  if(!/^[A-Za-z0-9\/-]{4,15}$/.test(b1)){e.b1='Kindly enter the number as printed on the badge.';return e}
+  if(b1!==b2){e.b2='The two entries do not match. Kindly check the number on the badge.';return e}
+  const t=badgeTaken(b1,exceptId);if(t){e.b1='This number is already on record.';e._clash=t}
+  return e}
+
+// ====================== SHELL ======================
+function setRole(r){role=r;flt=Object.assign({},FLT0);adv=false;page=1;srt={key:'nm',dir:'asc',touched:false};showPage('reg')}
+function showPage(t){tab=t;$('mi-summary').classList.toggle('active',t==='summary');$('mi-reg').classList.toggle('active',t==='reg');
+  $('page-title').textContent=t==='reg'?'Sewadar Listing':'Sewa Summary';
+  if(t==='reg')renderList();
+  else $('view').innerHTML=`<div class="srs-card"><div class="srs-empty">Existing Sewa Summary screen. It is not part of this prototype.</div></div>`}
+function showTab(t){showPage(t)}
+const IC_EDIT='<svg viewBox="0 0 24 24"><path d="M3 17.200V21h3.800L17.800 9.900l-3.800-3.800L3 17.200zM20.700 7c.4-.4.4-1 0-1.400l-2.300-2.300c-.4-.4-1-.4-1.400 0l-1.800 1.800 3.800 3.800L20.700 7z"/></svg>';
+const IC_DEL='<svg viewBox="0 0 24 24"><path d="M6 19c0 1.100.9 2 2 2h8c1.100 0 2-.9 2-2V7H6v12zM19 4h-3.500l-1-1h-5l-1 1H5v2h14V4z"/></svg>';
+
+// ====================== LISTING ======================
+const FLT0={q:'',name:'',no:'',mob:'',sex:'',st:'',centre:'',a1:'',a2:''};
+let adv=false, page=1, per=10;
+function advCount(){return ['name','no','mob','sex','st','centre','a1','a2'].filter(k=>flt[k]).length}
+function filtered(){
+  const q=flt.q.toLowerCase(), dg=x=>x.replace(/\s/g,'');
+  return scope().filter(s=>{const age=ageOn(s.dob);
+    return (!q||s.nm.toLowerCase().includes(q)||s.id.toLowerCase().includes(q)||(s.badge||'').toLowerCase().includes(q)||dg(s.mob).includes(dg(q)))
+      &&(!flt.name||s.nm.toLowerCase().includes(flt.name.toLowerCase()))
+      &&(!flt.no||dispNo(s).toLowerCase().includes(flt.no.toLowerCase())||s.id.toLowerCase().includes(flt.no.toLowerCase()))
+      &&(!flt.mob||dg(s.mob).includes(dg(flt.mob)))
+      &&(!flt.sex||s.sex===flt.sex)&&(!flt.st||(flt.st==='held')===hasBadge(s))&&(!flt.centre||s.centre===flt.centre)
+      &&(!flt.a1||age>=+flt.a1)&&(!flt.a2||age<=+flt.a2)})
+    .sort((a,b)=>{
+      if(!srt.touched){const n=(a._new?-1:0)-(b._new?-1:0);if(n)return n}   // a new entry stays on top until the user sorts
+      const x=SORTV[srt.key](a),y=SORTV[srt.key](b);
+      const r=(typeof x==='number'&&typeof y==='number')?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});
+      return (srt.dir==='asc'?r:-r)||a.nm.localeCompare(b.nm)});
+}
+// Column sorting: click a heading to sort, click again to reverse. Print and Export follow the same order.
+let srt={key:'nm',dir:'asc',touched:false};
+const SORTV={no:s=>dispNo(s),nm:s=>s.nm,rel:s=>relName(s).slice(4),sex:s=>s.sex,age:s=>ageOn(s.dob),addr:s=>s.colony+' '+s.city,mob:s=>s.mob,centre:s=>s.centre,badge:s=>hasBadge(s)?0:1};
+function sortBy(k){srt=srt.key===k?{key:k,dir:srt.dir==='asc'?'desc':'asc',touched:true}:{key:k,dir:'asc',touched:true};page=1;renderList()}
+function th(label,k){const on=srt.key===k;return `<th class="sortable ${on?'on':''}" onclick="sortBy('${k}')" title="Sort by ${label}">${label}<span class="sa">${on?(srt.dir==='asc'?'▲':'▼'):'↕'}</span></th>`}
+function filterText(){const o=ROLES[role],p=[];
+  if(flt.q)p.push('Search: '+flt.q);if(flt.name)p.push('Name: '+flt.name);if(flt.no)p.push('GR/Badge Number: '+flt.no);if(flt.mob)p.push('Mobile: '+flt.mob);
+  if(flt.sex)p.push(flt.sex==='M'?'Male':'Female');if(flt.st)p.push(flt.st==='held'?'Badge held':'Badge not issued');if(flt.centre)p.push('Satsang Place: '+flt.centre);
+  if(flt.a1||flt.a2)p.push('Age: '+(flt.a1||AGE_MIN)+' to '+(flt.a2||AGE_MAX));return p}
+function advApply(){['name','no','mob','sex','st','centre','a1','a2'].forEach(k=>{const e=$('af-'+k);if(e)flt[k]=e.value.trim()});page=1;renderList()}
+function advReset(){const q=flt.q;flt=Object.assign({},FLT0,{q});page=1;renderList()}
+function clearAll(){flt=Object.assign({},FLT0);page=1;renderList()}
+function quick(v){flt.q=v;page=1;renderList();const e=$('f-q');e.focus();e.setSelectionRange(e.value.length,e.value.length)}
+function renderList(){
+  const o=ROLES[role], all=scope(), rows=filtered();
+  const pages=Math.max(1,Math.ceil(rows.length/per));if(page>pages)page=pages;
+  const from=(page-1)*per, view=rows.slice(from,from+per);
+  const nH=all.filter(hasBadge).length, nA=advCount(), active=flt.q||nA;
+  const tr=view.map((s,i)=>`<tr>
+    <td>${from+i+1}</td><td class="mono">${esc(dispNo(s))}</td>
+    <td>${esc(s.nm)}</td><td>${fhCell(s)}</td><td>${s.sex}</td><td>${ageOn(s.dob)}</td>
+    <td>${esc(s.colony)}, ${esc(s.city)}</td><td class="mono">${esc(s.mob)}</td>${o.area?`<td>${s.centre.toUpperCase()}</td>`:''}
+    <td><div class="acts"><button class="icon-btn" title="Update" onclick="startUpdate('${s.id}')">${IC_EDIT}</button>${s.src==='SRS'&&!(s.nr&&s.nr.status==='Submitted')?`<button class="icon-btn" title="Delete" onclick="delSewadar('${s.id}')">${IC_DEL}</button>`:''}</div></td></tr>`).join('');
+  const sel=(k,v)=>flt[k]===v?'selected':'';
+  $('view').innerHTML=`
+    <div class="srs-card fbar"><div class="spread">
+      <div class="row-flex">
+        <input class="srs-input" id="f-q" placeholder="Search name, GR/Badge Number or mobile" value="${esc(flt.q)}" oninput="quick(this.value)" style="width:280px">
+        <button class="srs-btn outline ${adv?'on':''}" onclick="adv=!adv;renderList()">${IC_FILTER} Advanced Search${nA?` <span class="cnt">${nA}</span>`:''}</button>
+        ${active?`<button class="srs-link-danger" onclick="clearAll()">Clear All</button>`:''}
+      </div>
+      <div class="row-flex">
+        <button class="srs-btn outline" onclick="showPrint()" title="Print this list">${IC_PRINT} Print</button>
+        <button class="srs-btn outline" onclick="exportList()" title="Download this list as an Excel-readable file">${IC_DOWN} Export</button>
+        <button class="srs-btn" onclick="startRegister()">+ Register New Sewadar</button>
+      </div></div>
+      ${adv?`<div class="adv">
+        <div class="srs-field"><label>Name</label><input class="srs-input" id="af-name" value="${esc(flt.name)}" onkeydown="if(event.key==='Enter')advApply()"></div>
+        <div class="srs-field"><label>GR/Badge Number</label><input class="srs-input" id="af-no" value="${esc(flt.no)}" onkeydown="if(event.key==='Enter')advApply()"></div>
+        <div class="srs-field"><label>Mobile No.</label><input class="srs-input" id="af-mob" value="${esc(flt.mob)}" onkeydown="if(event.key==='Enter')advApply()"></div>
+        <div class="srs-field"><label>Gender</label><select class="srs-select" id="af-sex"><option value="">All</option><option value="M" ${sel('sex','M')}>Male</option><option value="F" ${sel('sex','F')}>Female</option></select></div>
+        ${o.area?`<div class="srs-field"><label>Satsang Place</label><select class="srs-select" id="af-centre"><option value="">All</option>${AREA_CENTRES.map(c=>`<option ${sel('centre',c)}>${c}</option>`).join('')}</select></div>`:''}
+        <div class="srs-field"><label>Age (years)</label><div class="row-flex" style="gap:6px;flex-wrap:nowrap"><input class="srs-input" id="af-a1" inputmode="numeric" maxlength="2" placeholder="From" value="${esc(flt.a1)}"><input class="srs-input" id="af-a2" inputmode="numeric" maxlength="2" placeholder="To" value="${esc(flt.a2)}"></div></div>
+        <div class="adv-btns"><button class="srs-btn" onclick="advApply()">Search</button><button class="srs-btn outline" onclick="advReset()">Reset</button></div>
+      </div>`:''}
+    </div>
+    <div class="chips">
+      <span class="chipf">Total: ${all.length}</span>
+      <span class="legend"><a class="lnk" onclick="showNR()">How these appear on a Nominal Roll</a></span>
+    </div>
+    <div class="srs-card tbl-card"><div class="srs-table-wrap"><table class="srs-table">
+      <thead><tr><th>Sr.No.</th>${th('GR/Badge Number','no')}${th('Name','nm')}${th("Father's / Husband's Name",'rel')}${th('M/F','sex')}${th('Age','age')}${th('Area/Colony, City','addr')}${th('Mobile','mob')}${o.area?th('Centre','centre'):''}<th>Actions</th></tr></thead>
+      <tbody>${tr||`<tr><td colspan="10" class="srs-empty">No sewadars found.</td></tr>`}</tbody></table></div></div>
+    <div class="pager"><span class="row-flex" style="gap:8px">Show <select class="srs-select" style="padding:4px 6px" onchange="per=+this.value;page=1;renderList()">${[10,25,50].map(n=>`<option ${per===n?'selected':''}>${n}</option>`).join('')}</select> entries · ${rows.length?(from+1)+'–'+(from+view.length):'0'} of ${rows.length}${rows.length!==all.length?` (filtered from ${all.length})`:''}</span>
+      <div class="pg"><span class="${page>1?'go':'off'}" onclick="if(page>1){page--;renderList()}">‹ Prev</span>${Array.from({length:pages},(_,i)=>`<span class="${page===i+1?'on':'go'}" onclick="page=${i+1};renderList()">${i+1}</span>`).join('')}<span class="${page<pages?'go':'off'}" onclick="if(page<pages){page++;renderList()}">Next ›</span></div></div>
+    <div class="muted tiny" style="margin-top:14px">Every sewadar entered here gets a GR Number in the background and becomes available for Nominal Rolls, whether or not a badge is held. The full details are completed only when the badge is to be made.</div>`;
+}
+const IC_FILTER='<svg class="bi" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+const IC_PRINT='<svg class="bi" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 14h10v6H7z"/></svg>';
+const IC_DOWN='<svg class="bi" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 20h14"/></svg>';
+
+// ====================== PRINT / EXPORT OF THE LIST ======================
+// Both take the list as currently filtered (all pages), not only the rows on screen.
+function officeName(){const o=ROLES[role];return o.centre?o.centre+' — Satsang Place':'Area Office — '+o.areaName+' Area'}
+function showPrint(){
+  const o=ROLES[role], rows=filtered(), ft=filterText(), d=new Date(), dd=n=>String(n).padStart(2,'0');
+  $('print-pg').innerHTML=`<div class="pr-h"><div><div class="pr-t">Sewadar Listing</div><div class="pr-s">${esc(officeName())}</div></div>
+      <div class="pr-s" style="text-align:right">Printed on ${dd(d.getDate())}/${dd(d.getMonth()+1)}/${d.getFullYear()}<br>Total: ${rows.length}</div></div>
+    ${ft.length?`<div class="pr-s" style="margin-bottom:8px">Filters applied: ${esc(ft.join(' · '))}</div>`:''}
+    <table class="pr-tbl"><thead><tr><th>Sr.</th><th>GR/Badge Number</th><th>Name</th><th>Father's / Husband's Name</th><th>M/F</th><th>Age</th><th>Area/Colony, City</th><th>Mobile</th>${o.area?'<th>Centre</th>':''}</tr></thead>
+    <tbody>${rows.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(dispNo(s))}</td><td>${esc(s.nm)}</td><td>${fhCell(s)}</td><td>${s.sex}</td><td>${ageOn(s.dob)}</td><td>${esc(s.colony)}, ${esc(s.city)}</td><td>${esc(s.mob)}</td>${o.area?`<td>${esc(s.centre)}</td>`:''}</tr>`).join('')||`<tr><td colspan="10" style="text-align:center">No sewadars found.</td></tr>`}</tbody></table>
+    <div class="print-actions"><button class="srs-btn" onclick="window.print()">Print</button> <button class="srs-btn outline" onclick="closePrint()">Close</button></div>`;
+  $('print-overlay').classList.remove('hidden');document.body.style.overflow='hidden';
+}
+function closePrint(){$('print-overlay').classList.add('hidden');document.body.style.overflow=''}
+function exportList(){
+  const o=ROLES[role], rows=filtered(), c=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['Sr.No.','GR/Badge Number','Name',"Father's / Husband's Name",'M/F','Age','Area/Colony','City','Mobile'].concat(o.area?['Centre']:[]);
+  const lines=[head.map(c).join(',')].concat(rows.map((s,i)=>[i+1,dispNo(s),s.nm,relName(s),s.sex,ageOn(s.dob),s.colony,s.city,s.mob].concat(o.area?[s.centre]:[]).map(c).join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}));a.download='sewadar-listing.csv';document.body.appendChild(a);a.click();a.remove();
+  toast(`List of ${rows.length} sewadars exported.`,'info');
+}
+
+// ====================== NOMINAL ROLL VIEW ======================
+// Shows how the number prints on a Nominal Roll: the badge number where a badge is held,
+// otherwise the BMS ID with a marking that the badge is not yet issued.
+function showNR(){
+  const rows=scope().slice().sort((a,b)=>(a.sex===b.sex?a.nm.localeCompare(b.nm):(a.sex==='M'?-1:1)));
+  const any=rows.some(s=>!hasBadge(s));
+  $('nr-body').innerHTML=`<div class="srs-table-wrap"><table class="srs-table" style="min-width:0">
+    <thead><tr><th>Sr.No.</th><th>Badge Number</th><th>Name</th><th>Father's / Husband's Name</th><th>M/F</th><th>Age</th></tr></thead>
+    <tbody>${rows.map((s,i)=>`<tr><td>${i+1}</td><td class="mono">${esc(dispNo(s))}${hasBadge(s)?'':' <strong>*</strong>'}</td><td>${esc(s.nm)}</td><td>${fhCell(s)}</td><td>${s.sex}</td><td>${ageOn(s.dob)}</td></tr>`).join('')||'<tr><td colspan="6" class="srs-empty">No sewadars.</td></tr>'}</tbody></table></div>
+    ${any?'<div class="muted tiny" style="margin-top:10px"><strong>*</strong> Badge not yet issued. The number shown is the sewadar\'s GR Number.</div>':''}`;
+  $('nr').classList.remove('hidden');
+}
+function closeNR(){$('nr').classList.add('hidden')}
+
+// ====================== REGISTER (pop-up) ======================
+// One form. The four check fields come first; the rest of the form is locked until the records are checked.
+let reg=null;
+function startRegister(){
+  const o=ROLES[role];
+  reg={step:1,chk:{a4:'',first:'',dob:'',sex:''},result:null,match:null,msg:'',
+       f:{nm:'',father:'',married:'',husband:'',colony:'',city:o.centre?CENTRE_CITY[o.centre]:'',mob:'',centre:o.centre||'',b1:'',b2:''},err:{},done:null};
+  renderReg();openDrawer('Register New Sewadar');
+}
+function regSync(){
+  if(!reg||reg.step!==1)return;
+  ['a4','first','dob','sex'].forEach(k=>{const e=$('rc-'+k);if(e)reg.chk[k]=e.value.trim()});
+  ['nm','father','married','husband','colony','city','mob','centre','b1','b2'].forEach(k=>{const e=$('rf-'+k);if(e)reg.f[k]=e.value.trim()});
+}
+// A change in any of the four check fields locks the rest of the form again until the records are re-checked.
+function regEdited(sexChanged){
+  const was=reg.result;reg.result=null;reg.match=null;
+  if(sexChanged||was){regSync();return renderReg()}
+  regFoot();
+}
+// --- Stands in for the BMS service. SRS only sends the four fields and shows what BMS returns. ---
+function bmsCheck(c){
+  const age=ageOn(c.dob);
+  if(age<AGE_MIN||age>AGE_MAX)return {result:'age',msg:`Age is ${age} years. A sewadar must be between ${AGE_MIN} and ${AGE_MAX} years.`};
+  const m=bms.find(s=>s.a4===c.a4&&s.dob===c.dob&&s.sex===c.sex&&s.nm.split(' ')[0].toLowerCase()===c.first.split(' ')[0].toLowerCase());
+  return m?{result:'match',match:m}:{result:'clear'};
+}
+function runCheck(){
+  regSync();const c=reg.chk;reg.err={};
+  if(!/^\d{4}$/.test(c.a4)||!c.first||!c.dob||!c.sex){reg.result='invalid';reg.msg='All four fields are needed. Aadhaar last 4 must be exactly 4 digits.';return renderReg()}
+  if(new Date(c.dob+'T00:00:00')>new Date()){reg.result='invalid';reg.msg='The date of birth is in the future.';return renderReg()}
+  const r=bmsCheck(c);reg.result=r.result;reg.match=r.match||null;reg.msg=r.msg||'';
+  if(r.result==='clear'&&!reg.f.nm)reg.f.nm=c.first.toUpperCase();
+  renderReg();
+  if(r.result==='clear'){const n=$('rf-nm');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
+}
+function submitReg(){
+  regSync();const f=reg.f,c=reg.chk,o=ROLES[role];let e={};
+  if(reg.result!=='clear')return;
+  if(!f.nm)e.nm='Kindly enter the full name.';
+  else if(f.nm.split(' ')[0].toLowerCase()!==c.first.split(' ')[0].toLowerCase())e.nm=`The name should begin with the first name that was checked (${c.first}).`;
+  if(!f.father)e.father="Kindly enter the father's name.";
+  if(c.sex==='F'&&!f.married)e.married='Kindly select the marital status.';
+  if(c.sex==='F'&&f.married==='Y'&&!f.husband)e.husband="Kindly enter the husband's name.";
+  if(!f.colony)e.colony='Kindly enter the area / colony.';
+  if(!f.city)e.city='Kindly enter the city.';
+  if(!/^\d{10}$/.test(f.mob.replace(/\s/g,'')))e.mob='Kindly enter a 10-digit mobile number.';
+  if(!f.centre)e.centre='Kindly select the Satsang Place.';
+  e=Object.assign(e,badgeErr(f.b1,f.b2,null));
+  const clash=e._clash;delete e._clash;
+  reg.err=e;if(Object.keys(e).length){renderReg();if(clash)showClash(clash,'reg');return}
+  // BMS re-checks at the time of saving, then issues the BMS ID
+  const r=bmsCheck(c);if(r.result!=='clear'){reg.result=r.result;reg.match=r.match||null;reg.msg=r.msg||'';return renderReg()}
+  const k=c.sex==='M'?'G':'L';
+  const id=o.code+k+String(seq[o.code][k]++).padStart(6,'0');
+  const d=f.mob.replace(/\s/g,'');
+  const rec={id,badge:f.b1,nm:f.nm.toUpperCase(),father:f.father,husband:(c.sex==='F'&&f.married==='Y'?f.husband:''),sex:c.sex,dob:c.dob,a4:c.a4,colony:f.colony,city:f.city,mob:d.slice(0,5)+' '+d.slice(5),centre:f.centre,area:o.areaName,src:'SRS',nr:null,_new:true};
+  bms.push(rec);reg.step=3;reg.done=rec;renderReg();renderList();
+}
+function regFoot(){
+  let h='';
+  if(reg.step===1)h=`<button class="srs-btn outline" onclick="closeDrawer()">Cancel</button><span class="foot-note">After registration only the mobile number, address${reg.chk.sex==='F'?", marital status with husband's name":''} and badge number can be changed.</span><button class="srs-btn" ${reg.result==='clear'?'':'disabled'} onclick="submitReg()">Register Sewadar</button>`;
+  else h=`<button class="srs-btn outline" onclick="closeDrawer()">Close</button><button class="srs-btn" onclick="startRegister()">Register Another</button>`;
+  $('drawer-foot').innerHTML=h;
+}
+function matchCard(m){
+  const mine=scope().some(s=>s.id===m.id);
+  return `<div class="note red" style="margin:10px 0 8px"><strong>Already on record. A new registration is not possible.</strong> An existing sewadar was found with these four details.</div>
+    <div class="match"><div class="kv k4">
+      <div><div class="k">Name</div><strong>${esc(m.nm)}</strong></div><div><div class="k">GR/Badge Number</div><span class="mono">${esc(dispNo(m))}</span> ${badgePill(m)}</div>
+      ${fhKv(m)}<div><div class="k">Gender · Date of Birth</div>${m.sex==='M'?'Male':'Female'} · ${fmtD(m.dob)}</div>
+      <div><div class="k">Satsang Place</div>${m.centre}</div><div><div class="k">Area</div>${m.area}</div>
+    </div>
+    <div class="muted tiny" style="margin-top:12px">${mine?'This sewadar is in your list and can be added to a Nominal Roll. Use Update to change the mobile number, address or marital status'+(m.issued?'.':', or to add the badge number once a badge is held.'):'This sewadar is on record at another Satsang Place. No change can be made from here.'}</div></div>`;
+}
+function badgeFields(p,b1,b2,e,dis){
+  return `<div class="g4">
+      <div class="srs-field"><label>Existing Badge Number (ZIMS/BMS)</label><input class="srs-input" id="${p}-b1" value="${esc(b1)}" autocomplete="off" ${dis||''}><div class="err">${e.b1||''}</div></div>
+      <div class="srs-field"><label>Re-enter Existing Badge Number</label><input class="srs-input" id="${p}-b2" value="${esc(b2)}" autocomplete="off" onpaste="return false" ${dis||''}><div class="err">${e.b2||''}</div></div>
+    </div>`;
+}
+function renderReg(){
+  const c=reg.chk,f=reg.f,e=reg.err,o=ROLES[role];
+  let h='';
+  if(reg.step===1){
+    const ok=reg.result==='clear', dis=ok?'':'disabled';
+    let res='';
+    if(reg.result==='invalid')res=`<div class="note red" style="margin:10px 0 0">${reg.msg}</div>`;
+    if(reg.result==='age')res=`<div class="note red" style="margin:10px 0 0"><strong>Not eligible.</strong> ${reg.msg}</div>`;
+    if(reg.result==='match')res=matchCard(reg.match);
+    if(ok)res=`<div class="note green" style="margin:10px 0 0"><strong>No existing record found.</strong> Age ${ageOn(c.dob)} years. Kindly fill the remaining details below.</div>`;
+    const hintTxt=(role==='live'?'Already on record: 3340 · Dinesh · 15/07/1980 · Male. ':'Already on record here: 4821 · Harjit · 12/03/1978 · Male. In another Area: 6027 · Anil · 09/09/1982 · Male. ')+'Outside age limit: a date of birth in 2020. New sewadar: any other combination.'+(role==='live'?'':' Number already on record: 2104417 (try it with 4821 · Harjit · 12/03/1979 · Male, and with any new sewadar).');
+    h=`<div class="srs-card form-card">
+      <div class="sec-h">Check first <span class="lock-tag">checked together against all sewadars on record and the age limit</span></div>
+      <div class="g-chk">
+        <div class="srs-field"><label>Aadhaar — last 4 digits *</label><input class="srs-input" id="rc-a4" maxlength="4" inputmode="numeric" value="${esc(c.a4)}" oninput="regEdited()" onkeydown="if(event.key==='Enter')runCheck()"></div>
+        <div class="srs-field"><label>First Name *</label><input class="srs-input" id="rc-first" value="${esc(c.first)}" oninput="regEdited()" onkeydown="if(event.key==='Enter')runCheck()"></div>
+        <div class="srs-field"><label>Date of Birth *</label><input class="srs-input" type="date" id="rc-dob" value="${c.dob}" oninput="regEdited()"></div>
+        <div class="srs-field"><label>Gender *</label><select class="srs-select" id="rc-sex" onchange="regEdited(true)"><option value="">Select</option><option value="M" ${c.sex==='M'?'selected':''}>Male</option><option value="F" ${c.sex==='F'?'selected':''}>Female</option></select></div>
+        <button class="srs-btn ${ok?'outline':''}" onclick="runCheck()">${ok?'✓ Checked':'Check Records'}</button>
+      </div>
+      <div id="rc-result">${res}</div>
+
+      <div class="lockable ${ok?'':'locked'} ${reg.result==='match'?'hidden':''}">
+      <div class="sec-h" style="margin-top:16px">Sewadar details ${ok?'':'<span class="lock-tag">opens after the check</span>'}</div>
+      <div class="g4">
+        <div class="srs-field s2"><label>Full Name *</label><input class="srs-input" id="rf-nm" value="${esc(f.nm)}" ${dis}><div class="err">${e.nm||''}</div></div>
+        <div class="srs-field s2"><label>Father's Name *</label><input class="srs-input" id="rf-father" value="${esc(f.father)}" ${dis}><div class="err">${e.father||''}</div></div>
+        ${c.sex==='F'?`<div class="srs-field"><label>Marital Status *</label><select class="srs-select" id="rf-married" onchange="regSync();renderReg()" ${dis}><option value="">Select</option><option value="N" ${f.married==='N'?'selected':''}>Unmarried</option><option value="Y" ${f.married==='Y'?'selected':''}>Married</option></select><div class="err">${e.married||''}</div></div>
+        <div class="srs-field"><label>Husband's Name ${f.married==='Y'?'*':''}</label><input class="srs-input" id="rf-husband" value="${esc(f.married==='Y'?f.husband:'')}" ${f.married==='Y'?dis:'disabled'} placeholder="${f.married==='Y'?'':'If married'}"><div class="err">${e.husband||''}</div></div>`:''}
+        <div class="srs-field"><label>Area / Colony *</label><input class="srs-input" id="rf-colony" value="${esc(f.colony)}" ${dis}><div class="err">${e.colony||''}</div></div>
+        <div class="srs-field"><label>City *</label><input class="srs-input" id="rf-city" value="${esc(f.city)}" ${dis}><div class="err">${e.city||''}</div></div>
+        <div class="srs-field"><label>Mobile No. *</label><input class="srs-input" id="rf-mob" maxlength="11" inputmode="numeric" value="${esc(f.mob)}" ${dis}><div class="err">${e.mob||''}</div></div>
+        <div class="srs-field"><label>Satsang Place *</label>${o.centre?`<input class="srs-input" id="rf-centre" value="${o.centre}" readonly ${dis}>`:`<select class="srs-select" id="rf-centre" ${dis}><option value="">Select</option>${AREA_CENTRES.map(x=>`<option ${f.centre===x?'selected':''}>${x}</option>`).join('')}</select>`}<div class="err">${e.centre||''}</div></div>
+      </div>
+      <div class="sec-h" style="margin-top:6px">Printed badge <span class="lock-tag">optional, only if the sewadar already holds one</span></div>
+      ${badgeFields('rf',f.b1,f.b2,e,dis)}
+      </div>
+    </div>
+    <details class="try"><summary>Prototype: sample entries to try</summary>${hintTxt}</details>`;
+  } else {
+    const r=reg.done;
+    h=`<div class="note green"><strong>Sewadar registered.</strong> The sewadar is now available for Nominal Rolls.</div>
+    <div class="srs-card"><div class="klabel">GR/Badge Number</div><div class="gr-big">${esc(dispNo(r))}</div>
+      <div style="margin:6px 0 2px">${badgePill(r)}</div>
+      <div class="muted tiny">${r.badge?`This is the number on the sewadar's badge and is what prints on the Nominal Roll. GR Number kept on record: <span class="mono">${r.id}</span>.`:'This is the GR Number issued in the background. It prints on the Nominal Roll with a marking that the badge is not yet issued.'}</div>
+      <div class="kv k4" style="margin-top:16px">
+        <div><div class="k">Name</div><strong>${esc(r.nm)}</strong></div>${fhKv(r)}
+        <div><div class="k">Gender · Date of Birth</div>${r.sex==='M'?'Male':'Female'} · ${fmtD(r.dob)}</div><div><div class="k">Mobile No.</div>${esc(r.mob)}</div>
+        <div><div class="k">Address</div>${esc(r.colony)}, ${esc(r.city)}</div><div><div class="k">Satsang Place</div>${r.centre}</div>
+      </div>
+      <div class="muted tiny" style="margin-top:12px">Marked as entered with basic details, for completion when the badge is to be made.</div></div>`;
+  }
+  $('drawer-body').innerHTML=h;regFoot();
+}
+
+// ====================== NUMBER ALREADY ON RECORD ======================
+// The Existing Badge Number typed in (a ZIMS number or a BMS number) already belongs to a record.
+// The pop-up brings up that record, says why the first check did not find it, and offers the next step.
+function showClash(t,ctx,target){
+  const mine=scope().some(s=>s.id===t.id), no=esc(t.badge||t.id);
+  let why='', btns='';
+  const card=`<div class="match" style="margin:12px 0"><div class="kv k4">
+      <div><div class="k">Name</div><strong>${esc(t.nm)}</strong></div><div><div class="k">GR/Badge Number</div><span class="mono">${no}</span></div>
+      <div><div class="k">Father's / Husband's Name</div>${fhCell(t)}</div><div><div class="k">Gender · Date of Birth</div>${t.sex==='M'?'Male':'Female'} · ${fmtD(t.dob)}</div>
+      <div><div class="k">Satsang Place</div>${t.centre}</div><div><div class="k">Area</div>${t.area}</div>
+      ${mine?`<div><div class="k">Mobile No.</div>${esc(t.mob)}</div><div><div class="k">Aadhaar last 4</div>••••&nbsp;${t.a4}</div>`:''}
+    </div></div>`;
+  if(ctx==='reg'){
+    const c=reg.chk, cmp=[
+      ['Aadhaar last 4',c.a4===t.a4,c.a4,mine?'••••&nbsp;'+t.a4:(c.a4===t.a4?'Same as entered':'Not shown')],
+      ['First Name',c.first.split(' ')[0].toLowerCase()===t.nm.split(' ')[0].toLowerCase(),esc(c.first),esc(t.nm.split(' ')[0])],
+      ['Date of Birth',c.dob===t.dob,fmtD(c.dob),fmtD(t.dob)],
+      ['Gender',c.sex===t.sex,c.sex==='M'?'Male':'Female',t.sex==='M'?'Male':'Female']];
+    const diff=cmp.filter(x=>!x[1]), same=cmp[1][1]&&cmp[3][1]&&diff.length<=2;   // same first name and gender, at most two of the four differ
+    const tbl=`<table class="cmp"><thead><tr><th>Checked detail</th><th>Entered now</th><th>On record</th><th></th></tr></thead><tbody>${cmp.map(x=>`<tr class="${x[1]?'':'bad'}"><td>${x[0]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[1]?'Same':'Different'}</td></tr>`).join('')}</tbody></table>`;
+    if(same){
+      why=`<div class="note" style="margin:0 0 10px"><strong>This appears to be the same sewadar, already registered.</strong> The first check did not find the record because ${diff.map(x=>x[0].toLowerCase()).join(' and ')} ${diff.length>1?'were':'was'} entered differently from the record.${mine?'':` The sewadar is on record at <strong>${t.centre}</strong>, so it does not show in your list.`}</div>`;
+      btns=mine?`<button class="srs-btn" onclick="closeClash();closeDrawer();startUpdate('${t.id}')">Open existing record</button>`:'';
+    } else {
+      why=`<div class="note red" style="margin:0 0 10px"><strong>This number belongs to a different sewadar.</strong> Kindly check the number on the badge. If it cannot be confirmed now, the sewadar can be registered without it and the number added later through Update.</div>`;
+      btns=`<button class="srs-btn outline" onclick="clashClearNo()">Register without the number</button>`;
+    }
+    why+=tbl;
+  } else {
+    why=`<div class="note red" style="margin:0 0 4px"><strong>This number cannot be added to ${esc(target.nm)}.</strong> It is already on record for the sewadar below. Kindly check the number on the badge.</div>`;
+  }
+  $('clash-body').innerHTML=`<div class="muted" style="margin-bottom:4px">The number <span class="mono"><strong>${no}</strong></span> entered as Existing Badge Number is already on record for:</div>${card}${why}`;
+  $('clash-foot').innerHTML=`<button class="srs-btn outline" onclick="closeClash()">${ctx==='reg'?'Correct the number':'Close'}</button>${btns}`;
+  $('clash').classList.remove('hidden');
+}
+function closeClash(){$('clash').classList.add('hidden');const e=$('rf-b1')||$('uf-b1');if(e)e.focus()}
+function clashClearNo(){reg.f.b1='';reg.f.b2='';reg.err={};$('clash').classList.add('hidden');renderReg()}
+
+// ====================== UPDATE (pop-up) ======================
+let upd=null;
+function startUpdate(id){
+  const s=bms.find(x=>x.id===id);upd={id,err:{}};
+  $('drawer-body').innerHTML=updHtml(s,{mob:s.mob,colony:s.colony,city:s.city,married:s.husband?'Y':'N',husband:s.husband||'',b1:s.badge||'',b2:s.badge||''});
+  $('drawer-foot').innerHTML=`<button class="srs-btn outline" onclick="closeDrawer()">Cancel</button><button class="srs-btn" onclick="saveUpdate()">Save Changes</button>`;
+  openDrawer('Update Sewadar Details');
+}
+function updHtml(s,v){const e=upd.err;
+  return `<div class="srs-card" style="padding:16px"><div class="spread"><div><div class="klabel">GR/Badge Number</div><div class="gr-big" style="font-size:20px">${esc(dispNo(s))}</div></div>${badgePill(s)}</div>
+      <div class="kv k4" style="margin-top:12px">
+        <div><div class="k">Name</div><strong>${esc(s.nm)}</strong></div><div><div class="k">Father's Name</div>${esc(s.father)}</div>
+        <div><div class="k">Gender · Date of Birth</div>${s.sex==='M'?'Male':'Female'} · ${fmtD(s.dob)}</div><div><div class="k">Aadhaar last 4</div>••••&nbsp;${s.a4}</div>
+        <div><div class="k">Satsang Place</div>${s.centre}</div><div><div class="k">GR Number on record</div><span class="mono">${s.id}</span></div>
+      </div>
+      <div class="muted tiny" style="margin-top:12px">These details cannot be changed here. ${s.src==='SRS'?'If any of them is incorrect, delete this entry and register the sewadar afresh.':'This is an earlier record and cannot be deleted from here.'}</div></div>
+    <div class="srs-card form-card"><h3>Details that can be changed</h3>
+      <div class="g4">
+        <div class="srs-field"><label>Mobile No. *</label><input class="srs-input" id="uf-mob" maxlength="11" inputmode="numeric" value="${esc(v.mob)}"><div class="err">${e.mob||''}</div></div>
+        <div class="srs-field"><label>Area / Colony *</label><input class="srs-input" id="uf-colony" value="${esc(v.colony)}"><div class="err">${e.colony||''}</div></div>
+        <div class="srs-field"><label>City *</label><input class="srs-input" id="uf-city" value="${esc(v.city)}"><div class="err">${e.city||''}</div></div>
+        ${s.sex==='F'?`<div class="srs-field"><label>Marital Status *</label><select class="srs-select" id="uf-married" onchange="updRedraw()"><option value="N" ${v.married==='N'?'selected':''}>Unmarried</option><option value="Y" ${v.married==='Y'?'selected':''}>Married</option></select><div class="err"></div></div>
+        <div class="srs-field">${v.married==='Y'?`<label>Husband's Name *</label><input class="srs-input" id="uf-husband" value="${esc(v.husband)}"><div class="err">${e.husband||''}</div>`:''}</div>`:''}
+      </div></div>
+    ${s.issued?`<div class="note info" style="margin:0">The badge of this sewadar is made in the application, so the GR Number is the badge number.</div>`:
+    `<div class="srs-card form-card"><h3>Printed badge <span class="muted tiny" style="font-weight:400">(optional)</span></h3>
+      <div class="muted" style="margin-bottom:10px">${s.badge?'Correct the number only if it was entered wrongly.':'Add the number once the sewadar holds a printed badge. From then on the badge number prints on the Nominal Roll in place of the GR Number.'}</div>
+      ${badgeFields('uf',v.b1,v.b2,e)}</div>`}`}
+function updRead(){const g=id=>{const el=$(id);return el?el.value.trim():''};return {mob:g('uf-mob'),colony:g('uf-colony'),city:g('uf-city'),married:g('uf-married')||'N',husband:g('uf-husband'),b1:g('uf-b1'),b2:g('uf-b2')}}
+function updRedraw(){const s=bms.find(x=>x.id===upd.id);$('drawer-body').innerHTML=updHtml(s,updRead())}
+function saveUpdate(){
+  const s=bms.find(x=>x.id===upd.id), v=updRead();let e={};
+  const d=v.mob.replace(/\s/g,'');
+  if(!/^\d{10}$/.test(d))e.mob='Kindly enter a 10-digit mobile number.';
+  if(!v.colony)e.colony='Kindly enter the area / colony.';
+  if(!v.city)e.city='Kindly enter the city.';
+  if(s.sex==='F'&&v.married==='Y'&&!v.husband)e.husband="Kindly enter the husband's name.";
+  if(!s.issued){
+    if(s.badge&&!v.b1&&!v.b2)e.b1='A badge number already on record cannot be removed. Kindly correct it instead.';
+    else e=Object.assign(e,badgeErr(v.b1,v.b2,s.id));
+  }
+  const clash=e._clash;delete e._clash;
+  upd.err=e;if(Object.keys(e).length){$('drawer-body').innerHTML=updHtml(s,v);if(clash)showClash(clash,'upd',s);return}
+  const added=!s.issued&&!s.badge&&v.b1;
+  s.mob=d.slice(0,5)+' '+d.slice(5);s.colony=v.colony;s.city=v.city;if(s.sex==='F')s.husband=v.married==='Y'?v.husband:'';
+  if(!s.issued&&v.b1)s.badge=v.b1;
+  const nm=s.nm;closeDrawer();renderList();toast(added?`Badge number added for ${nm}. It now prints on the Nominal Roll.`:`Details of ${nm} updated.`);
+}
+
+// ====================== DELETE ======================
+function delSewadar(id){
+  const s=bms.find(x=>x.id===id);
+  if(s.src!=='SRS')return;   // earlier records are never deletable from here
+  const no=esc(dispNo(s));
+  if(s.nr&&s.nr.status==='Submitted')
+    return confirmBox('This sewadar cannot be deleted',`<strong style="color:var(--srs-text)">${esc(s.nm)}</strong> (${no}) is on a <strong>submitted</strong> Nominal Roll <span class="mono">${s.nr.token}</span>. A sewadar who has been deployed on a submitted Nominal Roll cannot be deleted.`,'',null);
+  const extra=s.nr?`<br><br><span style="color:var(--srs-amber)">This sewadar is on the <strong>draft</strong> Nominal Roll <span class="mono">${s.nr.token}</span> and will be removed from it.</span>`:'';
+  confirmBox('Delete this sewadar?',`<strong style="color:var(--srs-text)">${esc(s.nm)}</strong> (${no}) will be removed from the records. The GR Number <span class="mono">${s.id}</span> is retired and will not be issued again; registering the sewadar afresh gives a new GR Number.${extra}`,'Delete',()=>{
+    bms=bms.filter(x=>x.id!==id);retired.push(id);renderList();toast(`${s.nm} deleted. GR Number ${id} retired.`,'warning')});
+}
+
+setRole('sp');
+</script>
+</body>
+</html>

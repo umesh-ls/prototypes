@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="prototype-version" content="v1.5 · 06 Dec 2026">
+<title>Sewadar Listing — Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--m:#8B1A14;--md:#6F130E;--tint:#F3E1E1;--bg:#F6F7F9;--bd:#E3E5E8;--tx:#1F2933;--tx2:#5F6B7A;--tx3:#9AA3AE}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .top{background:#fff;border-bottom:3px solid var(--m);padding:20px 24px}
+  .top .in,.wrap{max-width:900px;margin:0 auto}
+  .top .eyebrow{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--tx2);font-weight:700}
+  .top h1{margin:4px 0 4px;font-size:24px;font-weight:500}
+  .top p{margin:0;color:var(--tx2);font-size:13.5px}
+  .wrap{padding:22px 16px 40px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+  a.btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;padding:11px 18px;border-radius:4px;border:1px solid var(--m)}
+  a.btn:hover{background:var(--md)}
+  a.btn.outline{background:#fff;color:var(--m)}
+  a.btn.outline:hover{background:var(--tint)}
+  .card{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .card h2{margin:0 0 10px;font-size:17px;font-weight:500}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  ul,ol{margin:0;padding-left:20px}
+  li{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;padding:9px 10px;border-bottom:2px solid var(--bd);font-weight:700;font-size:13px}
+  td{padding:9px 10px;border-bottom:1px solid #EEF0F2;vertical-align:top}
+  .tw{overflow-x:auto}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:12px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--m);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  figure{margin:0 0 18px}
+  figure:last-child{margin-bottom:0}
+  figure img{max-width:100%;height:auto;border:1px solid var(--bd);border-radius:6px;display:block;margin:0 auto;background:#fff}
+  figure.tall img{max-height:1400px}
+  figcaption{font-size:13px;color:var(--tx2);margin:8px 0 0;text-align:center}
+  .key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2);margin-bottom:14px}
+  .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid}
+  .foot{color:var(--tx3);font-size:12px;text-align:center;margin-top:8px}
+  .muted{color:var(--tx2)}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="eyebrow">Sewa Management · New feature</div>
+  <h1>Sewadar Listing</h1>
+  <p>Overview, flowcharts and prototype · v1.5 · 06 Dec 2026 · Zonal IT Team</p>
+</div></div>
+
+<div class="wrap">
+
+  <div class="cta">
+    <a class="btn" href="prototype.html" target="_blank" rel="noopener">Open the prototype</a>
+  </div>
+
+  <div class="card">
+    <h2>What is being added</h2>
+    <p>A Nominal Roll (the list of sewadars a Satsang Place sends for sewa) picks its sewadars from the BMS (Badge Management System) database. Many sewadars are not available there when a roll has to be made: some hold a badge issued outside BMS, some are yet to be registered, and some do not want a badge at all.</p>
+    <p><strong>Sewadar Listing</strong> is a short screen under Sewa Management that holds only the details a Nominal Roll needs. Every sewadar entered through it gets a GR Number from BMS in the background, whether or not a badge is held. The full details are completed in the badge application only when a badge is to be made.</p>
+    <p class="muted">This version replaces the earlier Sewadar Registration screen (v1.4).</p>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Open Sewadar Listing</strong> under Sewa Management and click Register New Sewadar. One form opens as a pop-up.</li>
+      <li><strong>Check first:</strong> enter Aadhaar last 4 digits, first name, date of birth and gender, and click Check Records. SRS sends the four details to BMS.</li>
+      <li><strong>BMS decides:</strong> an age outside 10 to 80 years is not eligible; a sewadar already on record with the same four details is shown and registration is blocked; otherwise the rest of the form opens in place.</li>
+      <li><strong>Fill the rest:</strong> full name, father's name, address, mobile and Satsang Place. If the sewadar already holds a printed badge, enter its number twice; otherwise leave it blank.</li>
+      <li><strong>Register:</strong> BMS issues the GR Number and the sewadar is available for Nominal Rolls at once.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Rules at a glance</h2>
+    <div class="tw"><table>
+      <tr><th style="width:30%">Area</th><th>Rule</th></tr>
+      <tr><td>Who can use it</td><td>Satsang Place for its own sewadars; Area Office for all Satsang Places of its Area. No approval step.</td></tr>
+      <tr><td>Who is entered</td><td>Any sewadar needed on a Nominal Roll, with or without a badge. Age must be 10 to 80 years.</td></tr>
+      <tr><td>Number shown and printed</td><td>Under "GR/Badge Number": the badge number where one is held, otherwise the GR Number. On the Nominal Roll a GR Number prints with a * and the note "Badge not yet issued".</td></tr>
+      <tr><td>Existing Badge Number</td><td>Optional, entered twice. It can be added or corrected later, but not removed. A number already on record for another sewadar is not accepted; the record holding it is shown with the reason.</td></tr>
+      <tr><td>What can be updated</td><td>Mobile number, address and badge number. For a female sewadar, also marital status and husband's name. Nothing else.</td></tr>
+      <tr><td>Other corrections</td><td>Delete the entry and register afresh; a new GR Number is issued and the old one is retired.</td></tr>
+      <tr><td>What can be deleted</td><td>Only sewadars entered through this screen, and not once they are on a submitted Nominal Roll. A sewadar on a draft roll is removed from that draft after a warning.</td></tr>
+      <tr><td>Name shown on lists and the Nominal Roll</td><td>S/o father's name for a male sewadar; W/o husband's name where recorded; otherwise D/o father's name.</td></tr>
+      <tr><td>Listing tools</td><td>Quick search, Advanced Search, sorting on every column, Print and Export. Print and Export follow the filters and order on screen.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Flowcharts</h2>
+    <div class="key">
+      <span><i style="background:#EEF3FF;border-color:#1E40AF"></i>Done by BMS</span>
+      <span><i style="background:#FDF0EE;border-color:#B42318"></i>Stops here</span>
+      <span><i style="background:#EEF7F1;border-color:#2E7D4F"></i>Completed</span>
+    </div>
+    <figure class="tall">
+      <a href="flowcharts/1-registration-flow.png" target="_blank" rel="noopener"><img src="flowcharts/1-registration-flow.png" alt="Flowchart: registering a new sewadar, from the four-detail check to the GR Number being issued" loading="lazy"></a>
+      <figcaption>1. Registering a new sewadar. Click to open full size.</figcaption>
+    </figure>
+    <figure>
+      <a href="flowcharts/2-number-check-update-delete.png" target="_blank" rel="noopener"><img src="flowcharts/2-number-check-update-delete.png" alt="Flowchart: what happens when the badge number entered is already on record, and how update and delete work" loading="lazy"></a>
+      <figcaption>2. Badge number already on record, updating and deleting. Click to open full size.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h2>Try the prototype</h2>
+    <p>The prototype is clickable and uses sample data only. Nothing is saved; refreshing the page resets it.</p>
+    <ul>
+      <li>The <strong>logged in as</strong> switch at the top right changes between a Satsang Place, an Area Office, and a State where badges are made in the application.</li>
+      <li>Sample entries for each result of the check are listed at the bottom of the registration pop-up, under "sample entries to try".</li>
+      <li>Use the pencil icon to update and the bin icon to delete. "How these appear on a Nominal Roll" shows the printed numbers.</li>
+    </ul>
+    <p style="margin-top:14px"><a class="btn" href="prototype.html" target="_blank" rel="noopener">Open the prototype</a></p>
+  </div>
+
+  <div class="foot">Shared for review and development reference. All data shown in the prototype is sample data.</div>
+</div>
+</body>
+</html>
