@@ -114,6 +114,10 @@ html,body{margin:0;height:100%;background:var(--srs-bg);color:var(--srs-text);fo
 .srs-table th.sortable:hover{color:var(--srs-primary)}
 .srs-table th .sa{margin-left:5px;font-size:9px;color:var(--srs-text-3);vertical-align:1px}
 .srs-table th.sortable.on,.srs-table th.sortable.on .sa{color:var(--srs-primary)}
+.cmpchip{display:inline-block;font-size:11.5px;border-radius:10px;padding:1px 8px;margin:2px 6px 0 0}
+.cmpchip.ok{color:var(--srs-green);background:var(--srs-green-bg)}
+.cmpchip.no{color:var(--srs-red);background:var(--srs-red-bg)}
+.kv.k4 .s2x{grid-column:span 2}
 .cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:2px}
 .cmp th{text-align:left;font-weight:500;color:var(--srs-text-2);padding:5px 8px;border-bottom:1px solid var(--srs-border)}
 .cmp td{padding:5px 8px;border-bottom:1px solid var(--srs-border-light)}
@@ -464,7 +468,7 @@ function regSync(){
 }
 // A change in any of the four check fields locks the rest of the form again until the records are re-checked.
 function regEdited(sexChanged){
-  const was=reg.result;reg.result=null;reg.match=null;
+  const was=reg.result;reg.result=null;reg.match=null;reg.similar=null;reg.okSimilar=false;
   if(sexChanged||was){regSync();return renderReg()}
   regFoot();
 }
@@ -473,13 +477,19 @@ function bmsCheck(c){
   const age=ageOn(c.dob);
   if(age<AGE_MIN||age>AGE_MAX)return {result:'age',msg:`Age is ${age} years. A sewadar must be between ${AGE_MIN} and ${AGE_MAX} years.`};
   const m=bms.find(s=>s.a4===c.a4&&s.dob===c.dob&&s.sex===c.sex&&s.nm.split(' ')[0].toLowerCase()===c.first.split(' ')[0].toLowerCase());
-  return m?{result:'match',match:m}:{result:'clear'};
+  if(m)return {result:'match',match:m};
+  // No exact match. Records where two or three of the four details agree are returned for the user to look at;
+  // the user decides whether it is the same sewadar. (Prototype: looked up within the user's own list.)
+  const sim=scope().map(s=>({s,same:fourSame(c,s)})).filter(x=>x.same.filter(Boolean).length>=2).sort((a,b)=>b.same.filter(Boolean).length-a.same.filter(Boolean).length).slice(0,3);
+  return sim.length?{result:'similar',similar:sim}:{result:'clear'};
 }
+function fourSame(c,s){return [c.a4===s.a4,c.first.split(' ')[0].toLowerCase()===s.nm.split(' ')[0].toLowerCase(),c.dob===s.dob,c.sex===s.sex]}
+const FOUR=['Aadhaar last 4','First Name','Date of Birth','Gender'];
 function runCheck(){
   regSync();const c=reg.chk;reg.err={};
   if(!/^\d{4}$/.test(c.a4)||!c.first||!c.dob||!c.sex){reg.result='invalid';reg.msg='All four fields are needed. Aadhaar last 4 must be exactly 4 digits.';return renderReg()}
   if(new Date(c.dob+'T00:00:00')>new Date()){reg.result='invalid';reg.msg='The date of birth is in the future.';return renderReg()}
-  const r=bmsCheck(c);reg.result=r.result;reg.match=r.match||null;reg.msg=r.msg||'';
+  const r=bmsCheck(c);reg.result=r.result;reg.match=r.match||null;reg.similar=r.similar||null;reg.msg=r.msg||'';reg.okSimilar=false;reg.addErr={};
   if(r.result==='clear'&&!reg.f.nm)reg.f.nm=c.first.toUpperCase();
   renderReg();
   if(r.result==='clear'){const n=$('rf-nm');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
@@ -500,7 +510,7 @@ function submitReg(){
   const clash=e._clash;delete e._clash;
   reg.err=e;if(Object.keys(e).length){renderReg();if(clash)showClash(clash,'reg');return}
   // BMS re-checks at the time of saving, then issues the BMS ID
-  const r=bmsCheck(c);if(r.result!=='clear'){reg.result=r.result;reg.match=r.match||null;reg.msg=r.msg||'';return renderReg()}
+  const r=bmsCheck(c);if(r.result!=='clear'&&!(r.result==='similar'&&reg.okSimilar)){reg.result=r.result;reg.match=r.match||null;reg.similar=r.similar||null;reg.msg=r.msg||'';return renderReg()}
   const k=c.sex==='M'?'G':'L';
   const id=o.code+k+String(seq[o.code][k]++).padStart(6,'0');
   const d=f.mob.replace(/\s/g,'');
@@ -514,15 +524,43 @@ function regFoot(){
   $('drawer-foot').innerHTML=h;
 }
 function matchCard(m){
-  const mine=scope().some(s=>s.id===m.id);
+  const mine=scope().some(s=>s.id===m.id), canAdd=mine&&!hasBadge(m), e=reg.addErr||{};
   return `<div class="note red" style="margin:10px 0 8px"><strong>Already on record. A new registration is not possible.</strong> An existing sewadar was found with these four details.</div>
     <div class="match"><div class="kv k4">
       <div><div class="k">Name</div><strong>${esc(m.nm)}</strong></div><div><div class="k">GR/Badge Number</div><span class="mono">${esc(dispNo(m))}</span> ${badgePill(m)}</div>
       ${fhKv(m)}<div><div class="k">Gender · Date of Birth</div>${m.sex==='M'?'Male':'Female'} · ${fmtD(m.dob)}</div>
-      <div><div class="k">Satsang Place</div>${m.centre}</div><div><div class="k">Area</div>${m.area}</div>
+      <div><div class="k">Address</div>${esc(m.colony)}, ${esc(m.city)}</div><div><div class="k">Satsang Place</div>${m.centre}</div><div><div class="k">Area</div>${m.area}</div>
     </div>
-    <div class="muted tiny" style="margin-top:12px">${mine?'This sewadar is in your list and can be added to a Nominal Roll. Use Update to change the mobile number, address or marital status'+(m.issued?'.':', or to add the badge number once a badge is held.'):'This sewadar is on record at another Satsang Place. No change can be made from here.'}</div></div>`;
+    ${canAdd?`<div class="sec-h" style="margin-top:14px">Does this sewadar now hold a printed badge? <span class="lock-tag">add the number to this record, no second registration is made</span></div>
+      <div class="g4">
+        <div class="srs-field"><label>Existing Badge Number (ZIMS/BMS)</label><input class="srs-input" id="ma-b1" value="${esc(reg.f.b1)}" autocomplete="off"><div class="err">${e.b1||''}</div></div>
+        <div class="srs-field"><label>Re-enter Existing Badge Number</label><input class="srs-input" id="ma-b2" value="${esc(reg.f.b2)}" autocomplete="off" onpaste="return false"><div class="err">${e.b2||''}</div></div>
+        <div class="s2" style="padding-top:21px"><button class="srs-btn" onclick="addNoToMatch('${m.id}')">Add number to this record</button></div>
+      </div>`
+    :`<div class="muted tiny" style="margin-top:12px">${mine?'This sewadar is in your list and can be added to a Nominal Roll. Use Update to change the mobile number, address or marital status.':'This sewadar is on record at another Satsang Place. No change can be made from here.'}</div>`}</div>`;
 }
+// The four details match a sewadar already on record who has no badge number yet: the number goes onto that record.
+function addNoToMatch(id){
+  const m=bms.find(x=>x.id===id), b1=$('ma-b1').value.trim(), b2=$('ma-b2').value.trim();
+  reg.f.b1=b1;reg.f.b2=b2;
+  let e=(!b1&&!b2)?{b1:'Kindly enter the badge number.'}:badgeErr(b1,b2,id);
+  const clash=e._clash;delete e._clash;reg.addErr=e;
+  if(Object.keys(e).length){renderReg();if(clash)showClash(clash,'upd',m);return}
+  m.badge=b1;const nm=m.nm;closeDrawer();renderList();toast(`Badge number added for ${nm}. It now prints on the Nominal Roll.`);
+}
+function similarCard(){
+  const c=reg.chk;
+  return `<div class="note" style="margin:10px 0 8px"><strong>Similar sewadar on record. Kindly check before going ahead.</strong> Some of the four details match the record${reg.similar.length>1?'s':''} below, but not all.</div>
+    ${reg.similar.map(x=>{const m=x.s;return `<div class="match" style="margin-bottom:8px"><div class="kv k4">
+      <div><div class="k">Name</div><strong>${esc(m.nm)}</strong></div><div><div class="k">GR/Badge Number</div><span class="mono">${esc(dispNo(m))}</span></div>
+      <div><div class="k">Father's / Husband's Name</div>${fhCell(m)}</div><div><div class="k">Gender · Date of Birth</div>${m.sex==='M'?'Male':'Female'} · ${fmtD(m.dob)}</div>
+      <div><div class="k">Address</div>${esc(m.colony)}, ${esc(m.city)}</div><div><div class="k">Satsang Place</div>${m.centre}</div>
+      <div class="s2x"><div class="k">Compared with what was entered</div>${FOUR.map((f,i)=>`<span class="cmpchip ${x.same[i]?'ok':'no'}">${f}: ${x.same[i]?'same':'different'}</span>`).join('')}</div>
+    </div>
+    <div style="margin-top:10px;text-align:right"><button class="srs-btn outline small" onclick="closeDrawer();startUpdate('${m.id}')">Same sewadar: open this record</button></div></div>`}).join('')}
+    <div style="text-align:right;margin-top:4px"><button class="srs-btn" onclick="confirmNew()">Different sewadar: continue registration</button></div>`;
+}
+function confirmNew(){reg.okSimilar=true;reg.result='clear';if(!reg.f.nm)reg.f.nm=reg.chk.first.toUpperCase();renderReg();const n=$('rf-nm');if(n)n.focus()}
 function badgeFields(p,b1,b2,e,dis){
   return `<div class="g4">
       <div class="srs-field"><label>Existing Badge Number (ZIMS/BMS)</label><input class="srs-input" id="${p}-b1" value="${esc(b1)}" autocomplete="off" ${dis||''}><div class="err">${e.b1||''}</div></div>
@@ -538,8 +576,9 @@ function renderReg(){
     if(reg.result==='invalid')res=`<div class="note red" style="margin:10px 0 0">${reg.msg}</div>`;
     if(reg.result==='age')res=`<div class="note red" style="margin:10px 0 0"><strong>Not eligible.</strong> ${reg.msg}</div>`;
     if(reg.result==='match')res=matchCard(reg.match);
-    if(ok)res=`<div class="note green" style="margin:10px 0 0"><strong>No existing record found.</strong> Age ${ageOn(c.dob)} years. Kindly fill the remaining details below.</div>`;
-    const hintTxt=(role==='live'?'Already on record: 3340 · Dinesh · 15/07/1980 · Male. ':'Already on record here: 4821 · Harjit · 12/03/1978 · Male. In another Area: 6027 · Anil · 09/09/1982 · Male. ')+'Outside age limit: a date of birth in 2020. New sewadar: any other combination.'+(role==='live'?'':' Number already on record: 2104417 (try it with 4821 · Harjit · 12/03/1979 · Male, and with any new sewadar).');
+    if(reg.result==='similar')res=similarCard();
+    if(ok)res=`<div class="note green" style="margin:10px 0 0"><strong>${reg.okSimilar?'Confirmed as a different sewadar.':'No existing record found.'}</strong> Age ${ageOn(c.dob)} years. Kindly fill the remaining details below.</div>`;
+    const hintTxt=(role==='live'?'Already on record: 3340 · Dinesh · 15/07/1980 · Male. ':'Already on record here: 4821 · Harjit · 12/03/1978 · Male. In another Area: 6027 · Anil · 09/09/1982 · Male. ')+'Similar record: 4821 · Harjit · 12/03/1979 · Male. Outside age limit: a date of birth in 2020. New sewadar: any other combination.'+(role==='live'?'':' Number already on record: 2104417. On record without a badge number: 2290 · Pooja · 14/12/1998 · Female.');
     h=`<div class="srs-card form-card">
       <div class="sec-h">Check first <span class="lock-tag">checked together against all sewadars on record and the age limit</span></div>
       <div class="g-chk">
@@ -551,7 +590,7 @@ function renderReg(){
       </div>
       <div id="rc-result">${res}</div>
 
-      <div class="lockable ${ok?'':'locked'} ${reg.result==='match'?'hidden':''}">
+      <div class="lockable ${ok?'':'locked'} ${reg.result==='match'||reg.result==='similar'?'hidden':''}">
       <div class="sec-h" style="margin-top:16px">Sewadar details ${ok?'':'<span class="lock-tag">opens after the check</span>'}</div>
       <div class="g4">
         <div class="srs-field s2"><label>Full Name *</label><input class="srs-input" id="rf-nm" value="${esc(f.nm)}" ${dis}><div class="err">${e.nm||''}</div></div>
@@ -608,7 +647,7 @@ function showClash(t,ctx,target){
       why=`<div class="note" style="margin:0 0 10px"><strong>This appears to be the same sewadar, already registered.</strong> The first check did not find the record because ${diff.map(x=>x[0].toLowerCase()).join(' and ')} ${diff.length>1?'were':'was'} entered differently from the record.${mine?'':` The sewadar is on record at <strong>${t.centre}</strong>, so it does not show in your list.`}</div>`;
       btns=mine?`<button class="srs-btn" onclick="closeClash();closeDrawer();startUpdate('${t.id}')">Open existing record</button>`:'';
     } else {
-      why=`<div class="note red" style="margin:0 0 10px"><strong>This number belongs to a different sewadar.</strong> Kindly check the number on the badge. If it cannot be confirmed now, the sewadar can be registered without it and the number added later through Update.</div>`;
+      why=`<div class="note red" style="margin:0 0 10px"><strong>This number belongs to a different sewadar.</strong> Kindly check the number on the badge. If the number on the badge is correct, register the sewadar without it and inform the Area Office, which will check both badges and correct the record that is wrong. The number can then be added through Update.</div>`;
       btns=`<button class="srs-btn outline" onclick="clashClearNo()">Register without the number</button>`;
     }
     why+=tbl;

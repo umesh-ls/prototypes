@@ -72,7 +72,7 @@
     <ol class="steps">
       <li><strong>Open Sewadar Listing</strong> under Sewa Management and click Register New Sewadar. One form opens as a pop-up.</li>
       <li><strong>Check first:</strong> enter Aadhaar last 4 digits, first name, date of birth and gender, and click Check Records. SRS sends the four details to BMS.</li>
-      <li><strong>BMS decides:</strong> an age outside 10 to 80 years is not eligible; a sewadar already on record with the same four details is shown and registration is blocked; otherwise the rest of the form opens in place.</li>
+      <li><strong>BMS decides:</strong> an age outside 10 to 80 years is not eligible. If all four details match a sewadar already on record, that record is shown and no second registration is made. If only two or three match, the similar record is shown and the user says whether it is the same sewadar. Otherwise the rest of the form opens in place.</li>
       <li><strong>Fill the rest:</strong> full name, father's name, address, mobile and Satsang Place. If the sewadar already holds a printed badge, enter its number twice; otherwise leave it blank.</li>
       <li><strong>Register:</strong> BMS issues the GR Number and the sewadar is available for Nominal Rolls at once.</li>
     </ol>
@@ -85,7 +85,10 @@
       <tr><td>Who can use it</td><td>Satsang Place for its own sewadars; Area Office for all Satsang Places of its Area. No approval step.</td></tr>
       <tr><td>Who is entered</td><td>Any sewadar needed on a Nominal Roll, with or without a badge. Age must be 10 to 80 years.</td></tr>
       <tr><td>Number shown and printed</td><td>Under "GR/Badge Number": the badge number where one is held, otherwise the GR Number. On the Nominal Roll a GR Number prints with a * and the note "Badge not yet issued".</td></tr>
-      <tr><td>Existing Badge Number</td><td>Optional, entered twice. It can be added or corrected later, but not removed. A number already on record for another sewadar is not accepted; the record holding it is shown with the reason.</td></tr>
+      <tr><td>Existing Badge Number</td><td>Optional, entered twice. It can be added or corrected later, but not removed.</td></tr>
+      <tr><td>Sewadar already on record, no badge number yet</td><td>When all four details match such a record, the badge number can be added to it straight from the registration pop-up.</td></tr>
+      <tr><td>Similar sewadar</td><td>When two or three of the four details match a record, it is shown with the details that are same or different. The user opens that record, or confirms it is a different sewadar and continues.</td></tr>
+      <tr><td>Badge number already on record</td><td>Not accepted. The record holding it is shown with the reason. If it belongs to a different sewadar, the user corrects the number, or registers without it and informs the Area Office, which checks both badges.</td></tr>
       <tr><td>What can be updated</td><td>Mobile number, address and badge number. For a female sewadar, also marital status and husband's name. Nothing else.</td></tr>
       <tr><td>Other corrections</td><td>Delete the entry and register afresh; a new GR Number is issued and the old one is retired.</td></tr>
       <tr><td>What can be deleted</td><td>Only sewadars entered through this screen, and not once they are on a submitted Nominal Roll. A sewadar on a draft roll is removed from that draft after a warning.</td></tr>
