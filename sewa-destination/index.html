@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="prototype-version" content="v1.0 · 07 Dec 2026">
+<title>Sewa Destination — Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--m:#8B1A14;--md:#6F130E;--tint:#F3E1E1;--bg:#F6F7F9;--bd:#E3E5E8;--tx:#1F2933;--tx2:#5F6B7A;--tx3:#9AA3AE}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .top{background:#fff;border-bottom:3px solid var(--m);padding:20px 24px}
+  .top .in,.wrap{max-width:900px;margin:0 auto}
+  .top .eyebrow{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--tx2);font-weight:700}
+  .top h1{margin:4px 0 4px;font-size:24px;font-weight:500}
+  .top p{margin:0;color:var(--tx2);font-size:13.5px}
+  .wrap{padding:22px 16px 40px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+  a.btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;padding:11px 18px;border-radius:4px;border:1px solid var(--m)}
+  a.btn:hover{background:var(--md)}
+  a.btn.outline{background:#fff;color:var(--m)}
+  a.btn.outline:hover{background:var(--tint)}
+  .card{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .card h2{margin:0 0 10px;font-size:17px;font-weight:500}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  ul,ol{margin:0;padding-left:20px}
+  li{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;padding:9px 10px;border-bottom:2px solid var(--bd);font-weight:700;font-size:13px}
+  td{padding:9px 10px;border-bottom:1px solid #EEF0F2;vertical-align:top}
+  .tw{overflow-x:auto}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:12px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--m);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  figure{margin:0 0 18px}
+  figure:last-child{margin-bottom:0}
+  figure img{max-width:100%;height:auto;border:1px solid var(--bd);border-radius:6px;display:block;margin:0 auto;background:#fff}
+  figure.tall img{max-height:1400px}
+  figcaption{font-size:13px;color:var(--tx2);margin:8px 0 0;text-align:center}
+  .key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2);margin-bottom:14px}
+  .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid}
+  .foot{color:var(--tx3);font-size:12px;text-align:center;margin-top:8px}
+  .muted{color:var(--tx2)}
+  .open-note{border-left:3px solid var(--m);background:#fff;border:1px solid var(--bd);border-left-width:3px;border-radius:6px;padding:14px 18px;font-size:14px;color:var(--tx2);margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="eyebrow">Sewa Schedules · New feature</div>
+  <h1>Sewa Destination — Other Than Beas</h1>
+  <p>Overview, flowcharts and prototype · v1.0 · 07 Dec 2026 · Zonal IT Team</p>
+</div></div>
+
+<div class="wrap">
+
+  <div class="cta">
+    <a class="btn" href="prototype.html" target="_blank" rel="noopener">Open the prototype</a>
+  </div>
+
+  <div class="card">
+    <h2>What is being added</h2>
+    <p>On the Add Sewa screen, <strong>Other Than Beas</strong> is chosen when the sewa is going neither to Beas nor to a Major Centre. In practice that means a Satsang Place, or now and again a location that has to be written in as a specific case. Until now the screen offered no way to say which one, so these entries carried no Area, State or Zone and could not be reported on.</p>
+    <p>This change gives the screen a <strong>Sewa Destination</strong> field. The regular way to fill it is to type the name of the Satsang Place, which is known in almost every case. Where the name is not known, the same field opens a hierarchy — Zone, then State, then Area, then the Satsang Place. Where the destination is genuinely not a Satsang Place, it can be written in, but only behind a separate choice so that free text does not creep into ordinary entries.</p>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Choose Other Than Beas</strong> in Sewa Location. A Sewa Destination field appears directly below it.</li>
+      <li><strong>Type the name.</strong> From two characters, matching Satsang Places are listed with their Area, State and Zone. Arrow keys and Enter select, so the whole entry can be made from the keyboard.</li>
+      <li><strong>If the name is not known,</strong> use Browse hierarchy beside the field: pick the State, then the Area, then the Satsang Place. Each level has its own search and shows how many entries sit under it.</li>
+      <li><strong>If it is not a Satsang Place at all,</strong> use Not a Listed Satsang Place. Typing the name there first checks it against the master and offers any listed place that matches, so a place already on record is not re-typed as free text. State and District are required.</li>
+      <li><strong>The hierarchy fills itself.</strong> Zone, State and Area are taken from the Satsang Place chosen and stored with the entry. Nothing is typed twice.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Rules at a glance</h2>
+    <div class="tw"><table>
+      <tr><th style="width:32%">Area</th><th>Rule</th></tr>
+      <tr><td>When Other Than Beas applies</td><td>The sewa is going neither to Beas nor to a Major Centre — a Satsang Place, or a location written in as a specific case.</td></tr>
+      <tr><td>Regular way to fill it</td><td>Type the Satsang Place name. The hierarchy is there for the cases where the name is not known, not as the normal route.</td></tr>
+      <tr><td>Zone, State and Area</td><td>Never typed. They are taken from the Satsang Place chosen and stored with the entry.</td></tr>
+      <tr><td>From when</td><td>New entries only. Existing Other Than Beas entries are not re-mapped; there are too many of them.</td></tr>
+      <tr><td>Searching outside one's own Zone</td><td>Allowed. Sewa regularly travels across Zones, so the search covers the full master.</td></tr>
+      <tr><td>Writing a destination in</td><td>Only after choosing Not a Listed Satsang Place. Location Name, State and District are required; Nearest Satsang Place is optional and helps the Zonal Office map it later.</td></tr>
+      <tr><td>Guard against duplicates</td><td>A written-in name that matches a listed Satsang Place brings that place up with a Use This action, so the same place does not end up recorded under several spellings.</td></tr>
+      <tr><td>What the main reports group by</td><td>The centre sending the sewadars. Destination reports are produced separately, in the way the Beas department reports are.</td></tr>
+      <tr><td>Written-in destinations in reports</td><td>Shown as their own bucket, Needs Mapping. They are never dropped from totals.</td></tr>
+      <tr><td>Later changes to the hierarchy</td><td>A Satsang Place moving to another Area is recorded with the date it took effect. Entries already saved keep the values stamped on them, so figures already issued do not change.</td></tr>
+      <tr><td>Still open</td><td>Whether Other Than Beas sewa is to be compared against a requirement line in the deployed-against-required comparison, or left out of it. This decides whether the Sewa Requirement Master has to accept Satsang Place destinations.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Flowcharts</h2>
+    <div class="key">
+      <span><i style="background:#EEF3FF;border-color:#1E40AF"></i>Done by the system</span>
+      <span><i style="background:#FDF0EE;border-color:#B42318"></i>Held for review</span>
+      <span><i style="background:#EEF7F1;border-color:#2E7D4F"></i>Completed</span>
+    </div>
+    <figure class="tall">
+      <a href="flowcharts/1-choosing-the-destination.png" target="_blank" rel="noopener"><img src="flowcharts/1-choosing-the-destination.png" alt="Flowchart: choosing the sewa destination, from Sewa Location through typing the Satsang Place name, browsing the hierarchy, and writing in a location that is not listed" loading="lazy"></a>
+      <figcaption>1. Choosing the destination. Click to open full size.</figcaption>
+    </figure>
+    <figure>
+      <a href="flowcharts/2-what-this-means-for-reports.png" target="_blank" rel="noopener"><img src="flowcharts/2-what-this-means-for-reports.png" alt="Flowchart: how the sending centre and the destination are reported separately, and how stamped values keep past figures unchanged when the hierarchy is restructured" loading="lazy"></a>
+      <figcaption>2. What this means for reports. Click to open full size.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h2>Try the prototype</h2>
+    <p>The prototype is clickable and uses sample data only. Nothing is saved; refreshing the page resets it.</p>
+    <ul>
+      <li>Click <strong>+ Add Sewa</strong>. Sewa Location is already set to Other Than Beas.</li>
+      <li>In Sewa Destination, type three or four letters of a place — try <em>lud</em>, <em>pat</em> or <em>deh</em> — and press Enter. The line below the field shows the hierarchy picked up with it.</li>
+      <li><strong>Browse hierarchy</strong> and <strong>Not a listed Satsang Place</strong> sit beside the field label. In the second, type a name such as <em>Patiala Mela Ground</em> to see the duplicate check.</li>
+      <li>Sample data covers Punjab, Uttarakhand and Delhi only — 431 Satsang Places across 13 Areas. The full master is not published here.</li>
+      <li>Press Save without a destination to see the validation, and watch how a written-in location is listed as Needs Mapping.</li>
+    </ul>
+    <p style="margin-top:14px"><a class="btn" href="prototype.html" target="_blank" rel="noopener">Open the prototype</a></p>
+  </div>
+
+  <div class="foot">Shared for review and development reference. All data shown in the prototype is sample data.</div>
+</div>
+</body>
+</html>

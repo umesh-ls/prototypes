@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="prototype-version" content="v1.0 · 07 Dec 2026">
+<title>Sewa Destination &mdash; Other Than Beas (Prototype)</title>
+<style>
+/* SRS UI Theme v1.0 (7 Nov 2026) — App UI surface for HTML prototypes and mockups.
+   Source of truth: SRS-UI-THEME.md. Link this file; do not restyle. */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+:root {
+  --srs-primary: #A8213A;
+  --srs-primary-dark: #8A1A30;
+  --srs-primary-tint: #FDF2F4;
+  --srs-bg: #F5F6F8;
+  --srs-surface: #FFFFFF;
+  --srs-border: #E5E7EB;
+  --srs-border-light: #F3F4F6;
+  --srs-row-hover: #F8F8F8;
+  --srs-text: #111827;
+  --srs-text-2: #6B7280;
+  --srs-text-3: #9CA3AF;
+
+  --srs-blue: #475569;   --srs-blue-bg: #F8FAFC;
+  --srs-green: #4B7C5A;  --srs-green-bg: #F6FAF7; --srs-green-badge-bg: #F0FDF4;
+  --srs-amber: #92400E;  --srs-amber-bg: #FFFBF0;
+  --srs-orange: #9A3412; --srs-orange-bg: #FEFAF6;
+  --srs-purple: #6B21A8; --srs-purple-bg: #FAF8FF;
+  --srs-red: #B91C1C;    --srs-red-bg: #FEF2F2;
+  --srs-info: #1E40AF;   --srs-info-bg: #F0F4FF;
+  --srs-grey: #9CA3AF;   --srs-grey-bg: #F9FAFB;
+
+  --srs-font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --srs-radius-card: 12px;
+  --srs-radius-btn: 8px;
+  --srs-radius-pill: 20px;
+  --srs-shadow-card: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+}
+
+html, body { margin: 0; background: var(--srs-bg); color: var(--srs-text); font: 400 13px/1.5 var(--srs-font); }
+* { box-sizing: border-box; }
+
+/* Shell — header + tab bar (the kit's standard). Sidebar shell is an open item; see SRS-UI-THEME.md §1.5. */
+.srs-header { background: var(--srs-surface); border-bottom: 1px solid var(--srs-border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+.srs-header .role { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--srs-text-2); }
+.srs-header .name { font-size: 18px; font-weight: 700; }
+.srs-header .scope { font-size: 13px; color: var(--srs-text-2); }
+.srs-content { padding: 24px; }
+
+/* Tabs */
+.srs-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--srs-border); margin-bottom: 24px; }
+.srs-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; font: inherit; color: var(--srs-text-2); cursor: pointer; }
+.srs-tabs button:hover { background: var(--srs-bg); }
+.srs-tabs button.active { color: var(--srs-text); font-weight: 700; border-bottom-color: var(--srs-primary); }
+
+/* Cards */
+.srs-card { background: var(--srs-surface); border: 1px solid var(--srs-border); border-radius: var(--srs-radius-card); padding: 24px; margin-bottom: 16px; box-shadow: var(--srs-shadow-card); }
+.srs-card h3 { font-size: 14px; font-weight: 700; margin: 0 0 16px; }
+.srs-kpi-row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.srs-kpi { flex: 1 1 260px; border-left: 3px solid var(--srs-blue); }
+.srs-kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--srs-text-2); font-weight: 700; }
+.srs-kpi .value { font-size: 26px; font-weight: 800; margin: 4px 0; }
+.srs-kpi .sub { font-size: 11px; color: var(--srs-text-2); }
+.srs-kpi.green { border-left-color: var(--srs-green); }
+.srs-kpi.red { border-left-color: var(--srs-red); }
+.srs-kpi.amber { border-left-color: var(--srs-amber); }
+.srs-band { background: var(--srs-surface); border: 1px solid var(--srs-border); border-left: 3px solid var(--srs-primary); border-radius: var(--srs-radius-card); padding: 12px 20px; margin-bottom: 16px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; }
+
+/* Buttons */
+.srs-btn { display: inline-block; padding: 10px 20px; border-radius: var(--srs-radius-btn); border: 1px solid transparent; font: 600 13px var(--srs-font); background: var(--srs-primary); color: #fff; cursor: pointer; transition: none; }
+.srs-btn:hover { background: var(--srs-primary-dark); }
+.srs-btn.outline { background: var(--srs-surface); color: var(--srs-primary); border-color: var(--srs-primary); }
+.srs-btn.small { padding: 6px 14px; font-size: 12px; }
+.srs-btn.blue { background: var(--srs-blue); }   .srs-btn.green { background: var(--srs-green); }
+.srs-btn.amber { background: var(--srs-amber); } .srs-btn.purple { background: var(--srs-purple); }
+.srs-btn.red { background: var(--srs-red); }
+.srs-btn:disabled { background: var(--srs-border); color: var(--srs-text-3); cursor: not-allowed; }
+.srs-link-danger { color: var(--srs-red); background: none; border: 0; font: inherit; cursor: pointer; }
+
+/* Badges */
+.srs-badge { display: inline-block; padding: 4px 12px; border-radius: var(--srs-radius-pill); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.srs-badge.open, .srs-badge.stalled { color: var(--srs-red); background: var(--srs-red-bg); }
+.srs-badge.assigned { color: var(--srs-amber); background: var(--srs-amber-bg); }
+.srs-badge.in-progress { color: var(--srs-info); background: var(--srs-info-bg); }
+.srs-badge.project-in-progress { color: var(--srs-blue); background: var(--srs-blue-bg); }
+.srs-badge.resolved, .srs-badge.completed { color: var(--srs-green); background: var(--srs-green-badge-bg); }
+.srs-badge.closed { color: var(--srs-grey); background: var(--srs-grey-bg); }
+.srs-badge.yet-to-start { color: var(--srs-text-2); background: var(--srs-border-light); }
+.srs-badge.awaiting { color: #D97706; background: #FFFBEB; }
+.srs-badge.reopened { color: #EA580C; background: #FFF7ED; }
+.srs-badge.primary { color: var(--srs-primary); background: var(--srs-primary-tint); }
+
+/* Filter bar + inputs */
+.srs-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.srs-filters .label { color: var(--srs-text-2); }
+.srs-filters .count { flex-basis: 100%; font-size: 11px; color: var(--srs-text-2); }
+.srs-input, .srs-select { padding: 8px 12px; border: 1px solid var(--srs-border); border-radius: var(--srs-radius-btn); font: inherit; background: var(--srs-surface); color: var(--srs-text); }
+.srs-input:focus, .srs-select:focus { outline: none; border-color: var(--srs-primary); }
+.srs-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--srs-text-2); margin-bottom: 6px; }
+
+/* Table */
+.srs-table-wrap { overflow-x: auto; }
+.srs-table { width: 100%; min-width: 1000px; border-collapse: collapse; }
+.srs-table th { text-align: left; padding: 14px 16px; border-bottom: 2px solid var(--srs-border); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--srs-text-2); }
+.srs-table td { padding: 14px 16px; border-bottom: 1px solid var(--srs-border-light); vertical-align: middle; }
+.srs-table tbody tr:hover { background: var(--srs-row-hover); }
+.srs-table tr.clickable { cursor: pointer; }
+.srs-empty { text-align: center; color: var(--srs-text-2); padding: 32px; }
+
+/* Modal */
+.srs-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.srs-modal { background: var(--srs-surface); border-radius: var(--srs-radius-card); max-width: 640px; width: 92%; max-height: 85vh; overflow-y: auto; padding: 24px; }
+.srs-modal .footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+
+/* Toast */
+.srs-toast { position: fixed; top: 24px; right: 24px; background: var(--srs-surface); border: 1px solid var(--srs-border); border-left: 3px solid var(--srs-green); padding: 16px; border-radius: var(--srs-radius-card); font-size: 14px; font-weight: 600; box-shadow: var(--srs-shadow-card); }
+.srs-toast.warning { border-left-color: var(--srs-amber); } .srs-toast.info { border-left-color: var(--srs-blue); } .srs-toast.error { border-left-color: var(--srs-red); }
+
+/* ---- Prototype-specific layout. Tokens only from srs-theme.css (SRS-UI-THEME.md v1.0). ---- */
+.srs-modal { max-width: 860px; }
+.srs-modal.picker { max-width: 940px; }
+.modal-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
+.modal-head h2 { font-size:16px; font-weight:800; margin:0; }
+.modal-head .x { background:none; border:0; font-size:22px; line-height:1; color:var(--srs-text-3); cursor:pointer; padding:0 4px; }
+.modal-head .x:hover { color:var(--srs-text); }
+
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:16px; }
+.srs-field .srs-select, .srs-field .srs-input { width:100%; }
+.req { color:var(--srs-red); }
+.note-red { color:var(--srs-red); font-weight:700; text-transform:none; letter-spacing:0; }
+.help { font-size:11px; color:var(--srs-text-3); margin-top:6px; }
+.err { font-size:11px; color:var(--srs-red); margin-top:6px; font-weight:600; }
+.sub-head { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:var(--srs-text-2); border-top:1px solid var(--srs-border); padding-top:16px; margin-bottom:16px; }
+.footer { display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-top:24px; border-top:1px solid var(--srs-border); padding-top:16px; }
+.foot-hint { margin-right:auto; font-size:11px; color:var(--srs-text-2); }
+
+/* Destination control on the Add Sewa form */
+.dest-field { margin-bottom:16px; }
+.dest-control { display:flex; align-items:center; gap:12px; border:1px solid var(--srs-border); border-radius:var(--srs-radius-btn); padding:10px 12px; background:var(--srs-surface); cursor:pointer; min-height:42px; }
+.dest-control:hover { border-color:var(--srs-primary); }
+.dest-control:focus { outline:none; border-color:var(--srs-primary); }
+.dest-control.filled { background:var(--srs-primary-tint); border-color:var(--srs-primary); }
+.dest-control.invalid { border-color:var(--srs-red); }
+.dest-placeholder { color:var(--srs-text-3); }
+.dest-chosen { flex:1; }
+.dest-name { font-weight:700; font-size:13px; }
+.dest-path { font-size:11px; color:var(--srs-text-2); margin-top:2px; }
+.dest-action { margin-left:auto; font-size:12px; font-weight:600; color:var(--srs-primary); white-space:nowrap; }
+
+.derived { margin-top:12px; border:1px solid var(--srs-border); border-left:3px solid var(--srs-primary); border-radius:var(--srs-radius-card); padding:14px 16px; background:var(--srs-surface); }
+.derived-row { display:flex; gap:12px; font-size:12px; padding:3px 0; }
+.derived-row span { width:96px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--srs-text-2); }
+.derived-note { font-size:11px; color:var(--srs-text-2); margin-top:10px; border-top:1px solid var(--srs-border-light); padding-top:10px; }
+
+/* Picker */
+.picker-tabs { margin-bottom:16px; }
+.search-box { width:100%; font-size:14px; padding:12px 14px; }
+.search-meta { font-size:11px; color:var(--srs-text-2); margin:8px 0 12px; }
+.result-list { border:1px solid var(--srs-border); border-radius:var(--srs-radius-card); max-height:340px; min-height:340px; overflow-y:auto; }
+.result { display:flex; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid var(--srs-border-light); cursor:pointer; }
+.result:last-child { border-bottom:0; }
+.result:hover { background:var(--srs-row-hover); }
+.result.sel { background:var(--srs-primary-tint); }
+.result .nm { font-weight:700; font-size:13px; }
+.result .pth { font-size:11px; color:var(--srs-text-2); margin-top:2px; }
+.result .right { margin-left:auto; text-align:right; }
+.result .fno { font-size:11px; color:var(--srs-text-3); margin-top:4px; }
+.result mark, .ac-nm mark { background:transparent; color:var(--srs-primary); font-weight:800; }
+
+.browse-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.browse-grid .col { border:1px solid var(--srs-border); border-radius:var(--srs-radius-card); display:flex; flex-direction:column; overflow:hidden; }
+.col-head { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:var(--srs-text-2); padding:10px 12px; border-bottom:1px solid var(--srs-border); background:var(--srs-bg); }
+.col-search { border:0; border-bottom:1px solid var(--srs-border-light); padding:8px 12px; font:inherit; font-size:12px; }
+.col-search:focus { outline:none; border-bottom-color:var(--srs-primary); }
+.col-body { max-height:290px; min-height:290px; overflow-y:auto; }
+.opt { padding:9px 12px; font-size:12px; cursor:pointer; border-bottom:1px solid var(--srs-border-light); }
+.opt:hover { background:var(--srs-row-hover); }
+.opt.on { background:var(--srs-primary-tint); color:var(--srs-primary); font-weight:700; }
+.opt.disabled { color:var(--srs-text-3); cursor:default; }
+.opt small { display:block; color:var(--srs-text-3); font-weight:400; margin-top:2px; }
+.col-empty { padding:16px 12px; font-size:12px; color:var(--srs-text-3); text-align:center; }
+.crumb { margin-top:12px; font-size:11px; color:var(--srs-text-2); text-transform:uppercase; letter-spacing:.8px; font-weight:700; }
+
+.other-note { font-size:12px; color:var(--srs-text-2); background:var(--srs-bg); border-radius:var(--srs-radius-btn); padding:12px 14px; margin-bottom:16px; }
+.other-note.warn { color:var(--srs-amber); background:var(--srs-amber-bg); margin-bottom:0; }
+
+.proto-note { font-size:12px; color:var(--srs-text-2); background:var(--srs-surface); border:1px solid var(--srs-border); border-left:3px solid var(--srs-primary); border-radius:var(--srs-radius-card); padding:14px 18px; }
+.srs-table th.sortable::after { content:" \2195"; color:var(--srs-text-3); }
+.dest-cell-sub { font-size:11px; color:var(--srs-text-2); }
+
+@media (max-width:900px) {
+  .browse-grid { grid-template-columns:1fr 1fr; }
+  .grid-2, .grid-3 { grid-template-columns:1fr; }
+}
+
+/* ---- Inline type-ahead on the Add Sewa form (regular entry path) ---- */
+.srs-field label .label-links { float:right; text-transform:none; letter-spacing:0; font-weight:600; font-size:11px; }
+.srs-field label .label-links a { color:var(--srs-primary); text-decoration:none; margin-left:14px; }
+.srs-field label .label-links a:hover { text-decoration:underline; }
+
+.ac-wrap { position:relative; }
+.ac-input { width:100%; padding-right:34px; }
+.ac-input.ok { border-color:var(--srs-primary); background:var(--srs-primary-tint); font-weight:700; }
+.ac-input.invalid { border-color:var(--srs-red); }
+.ac-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:0; font-size:18px; line-height:1; color:var(--srs-text-3); cursor:pointer; padding:0 4px; }
+.ac-clear:hover { color:var(--srs-text); }
+
+.ac-list { position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:20; background:var(--srs-surface); border:1px solid var(--srs-border); border-radius:var(--srs-radius-btn); box-shadow:0 6px 16px rgba(0,0,0,.10); max-height:290px; overflow-y:auto; }
+.ac-item { display:flex; align-items:baseline; gap:10px; padding:9px 12px; cursor:pointer; border-bottom:1px solid var(--srs-border-light); }
+.ac-item:last-child { border-bottom:0; }
+.ac-item.on, .ac-item:hover { background:var(--srs-primary-tint); }
+.ac-nm { font-weight:700; font-size:13px; white-space:nowrap; }
+.ac-sub { font-size:11px; color:var(--srs-text-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ac-ty { margin-left:auto; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--srs-text-3); white-space:nowrap; }
+.ac-none, .ac-more { padding:10px 12px; font-size:11px; color:var(--srs-text-2); }
+.ac-more { border-top:1px solid var(--srs-border-light); background:var(--srs-bg); }
+.ac-none a, .ac-more a { color:var(--srs-primary); }
+
+.dest-path { font-size:11px; margin-top:6px; }
+.dest-path.hint { color:var(--srs-text-3); }
+.dest-path.set { color:var(--srs-text-2); font-weight:600; }
+
+/* ---- Picker v2: zone chips + 3 columns ---- */
+.zone-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.zone-lbl { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:var(--srs-text-2); }
+.zone-chips { display:flex; gap:8px; }
+.zchip { background:var(--srs-surface); border:1px solid var(--srs-border); border-radius:var(--srs-radius-pill); padding:6px 14px; font:600 12px var(--srs-font); color:var(--srs-text); cursor:pointer; display:flex; align-items:baseline; gap:6px; }
+.zchip i { font-style:normal; font-size:10px; font-weight:400; color:var(--srs-text-3); }
+.zchip:hover { border-color:var(--srs-primary); }
+.zchip.on { background:var(--srs-primary-tint); border-color:var(--srs-primary); color:var(--srs-primary); }
+.zchip.on i { color:var(--srs-primary); }
+.zchip.empty { color:var(--srs-text-3); }
+
+.trail { margin-left:auto; display:flex; align-items:center; gap:8px; font-size:12px; }
+.trail a { color:var(--srs-primary); font-weight:600; cursor:pointer; }
+.trail a:hover { text-decoration:underline; }
+.trail .sep { color:var(--srs-text-3); }
+.trail .trail-tip { color:var(--srs-text-3); font-size:11px; }
+.trail-x { background:none; border:0; font:600 11px var(--srs-font); color:var(--srs-text-2); cursor:pointer; text-transform:uppercase; letter-spacing:.6px; }
+.trail-x:hover { color:var(--srs-red); }
+
+.browse-grid { grid-template-columns:repeat(3,1fr); }
+.col-head { display:flex; justify-content:space-between; align-items:center; }
+.col-head b { font-size:10px; font-weight:700; color:var(--srs-text-3); }
+.opt { display:flex; align-items:baseline; gap:8px; }
+.opt-t { flex:1; }
+.opt-n { font-size:10px; color:var(--srs-text-3); }
+.opt.on .opt-n { color:var(--srs-primary); }
+.opt.leaf { display:block; }
+.opt.leaf:hover { background:var(--srs-primary-tint); }
+.pane-foot-hint { margin-top:12px; font-size:11px; color:var(--srs-text-3); }
+
+/* ---- Picker v2: not a listed satsang place ---- */
+.other-steps { display:flex; flex-direction:column; gap:18px; }
+.ostep { display:flex; gap:14px; }
+.ostep-n { flex:0 0 24px; height:24px; border-radius:50%; background:var(--srs-primary-tint); color:var(--srs-primary); font:800 12px var(--srs-font); display:flex; align-items:center; justify-content:center; margin-top:2px; }
+.ostep-b { flex:1; min-width:0; }
+.olabel { display:block; font-size:12px; font-weight:700; color:var(--srs-text); margin-bottom:8px; }
+.opt-tag { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.6px; color:var(--srs-text-3); margin-left:6px; }
+.ohint { font-size:11px; color:var(--srs-text-3); margin-top:6px; }
+.ohint.warn { color:var(--srs-amber); font-weight:600; }
+.grid-2.tight { gap:12px; margin-bottom:0; }
+.grid-2.tight .srs-select, .grid-2.tight .srs-input { width:100%; }
+.dup-head { padding:8px 12px; font-size:11px; font-weight:700; color:var(--srs-amber); background:var(--srs-amber-bg); border-bottom:1px solid var(--srs-border-light); }
+.ac-item .ac-ty { color:var(--srs-primary); }
+
+.preview { display:flex; align-items:center; gap:12px; margin-top:20px; padding:14px 16px; border:1px dashed var(--srs-border); border-radius:var(--srs-radius-card); background:var(--srs-bg); }
+.preview.ready { border-style:solid; border-color:var(--srs-primary); background:var(--srs-primary-tint); }
+.pv-lbl { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:var(--srs-text-2); }
+.pv-body { font-size:13px; color:var(--srs-text); }
+.preview .srs-badge { margin-left:auto; }
+
+@media (max-width:900px) { .browse-grid { grid-template-columns:1fr; } }
+
+.ostep-b .srs-input, .ostep-b .srs-select { width:100%; }
+.ac-wrap .srs-input { width:100%; }
+
+/* ---- Browse v3: collapsing steps + wrapped grids (no column scrolling) ---- */
+.srs-modal.picker { max-width:1040px; }
+.bsteps { display:flex; flex-direction:column; gap:10px; }
+.bstep { border:1px solid var(--srs-border); border-radius:var(--srs-radius-card); background:var(--srs-surface); }
+.bk { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:var(--srs-text-2); flex:0 0 110px; }
+
+.bstep.done, .bstep.idle, .bstep.wait { display:flex; align-items:center; gap:12px; padding:11px 16px; }
+.bstep.done { border-left:3px solid var(--srs-primary); background:var(--srs-primary-tint); cursor:pointer; }
+.bstep.idle { cursor:pointer; }
+.bstep.idle:hover, .bstep.done:hover { border-color:var(--srs-primary); }
+.bv { font-size:13px; font-weight:700; color:var(--srs-text); }
+.bw { font-size:12px; color:var(--srs-text-3); }
+.bc { margin-left:auto; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--srs-primary); }
+.bstep.wait { background:var(--srs-bg); border-style:dashed; }
+
+.bstep.open { border-left:3px solid var(--srs-primary); }
+.bhead { display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--srs-border-light); }
+.bsearch { flex:1; border:1px solid var(--srs-border); border-radius:var(--srs-radius-btn); padding:7px 12px; font:inherit; font-size:12px; background:var(--srs-surface); }
+.bsearch:focus { outline:none; border-color:var(--srs-primary); }
+.bn { font-size:10px; font-weight:700; color:var(--srs-text-3); min-width:28px; text-align:right; }
+
+.bgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:1px; background:var(--srs-border-light); padding:1px; max-height:252px; overflow-y:auto; }
+.bcell { text-align:left; background:var(--srs-surface); border:0; padding:8px 12px; font:inherit; cursor:pointer; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.bcell:hover { background:var(--srs-primary-tint); }
+.bt { font-size:12px; font-weight:600; color:var(--srs-text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bs { font-size:10px; color:var(--srs-text-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bcell.leaf:hover .bt { color:var(--srs-primary); }
+.bgrid-empty { grid-column:1/-1; background:var(--srs-surface); padding:20px; text-align:center; font-size:12px; color:var(--srs-text-3); }
+
+@media (max-width:640px) { .bk { flex-basis:72px; } .bgrid { grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); } }
+</style>
+</head>
+<body>
+<div class="srs-header">
+  <div>
+    <div class="role">Zonal Office &middot; Sewa Schedules</div>
+    <div class="name">Mr. Umesh Sharma</div>
+    <div class="scope">Zonal Office, Ludhiana</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span class="srs-badge primary">Zone-III</span>
+  </div>
+</div>
+
+<div class="srs-content">
+  <div class="srs-tabs">
+    <button class="active">Sewa Schedules</button>
+    <button>Sewa Requirement Master</button>
+    <button>Reports</button>
+  </div>
+
+  <div class="srs-band">Sewa Schedules &mdash; December 2026</div>
+
+  <div class="srs-card">
+    <div class="srs-filters">
+      <span class="label">Filters:</span>
+      <select class="srs-select"><option>Sewa Location &mdash; All</option><option>Beas</option><option>Major Centre</option><option selected>Other Than Beas</option></select>
+      <select class="srs-select"><option>Sewa Type &mdash; All</option><option>Scheduled</option><option>Additional</option></select>
+      <button class="srs-btn outline small">Advanced Search</button>
+      <button class="srs-link-danger">Clear All</button>
+      <span style="margin-left:auto;display:flex;gap:8px">
+        <button class="srs-btn outline small" onclick="window.print()">Print List</button>
+        <button class="srs-btn small" onclick="openAddSewa()">+ Add Sewa</button>
+      </span>
+      <span class="count" id="rowCount">Showing 3 of 3</span>
+    </div>
+  </div>
+
+  <div class="srs-card">
+    <div class="srs-table-wrap">
+      <table class="srs-table" style="min-width:900px">
+        <thead><tr>
+          <th style="width:60px">Sr.No.</th>
+          <th class="sortable">Sewa From Centre</th>
+          <th class="sortable">Sewa Location</th>
+          <th>Destination</th>
+          <th class="sortable">Sewa Start</th>
+          <th style="width:110px">Sewadars</th>
+          <th style="width:110px">Status</th>
+        </tr></thead>
+        <tbody id="sewaRows"></tbody>
+      </table>
+    </div>
+    <div class="srs-empty" id="emptyState" style="display:none">No sewa schedules match the current filters.</div>
+  </div>
+
+  <div class="proto-note">
+    <strong>Prototype scope.</strong> This build demonstrates the <em>Other Than Beas</em> destination picker only &mdash; finding a Satsang Place by typing its name, stepping down the Zone &rarr; State &rarr; Area &rarr; Satsang Place hierarchy, and the fallback entry for a destination that is not a listed Satsang Place. Sample data only: Punjab, Uttarakhand and Delhi, 431 places across 13 areas. Nothing is saved; refreshing the page resets it.
+  </div>
+</div>
+
+<!-- ============ ADD SEWA POP-UP ============ -->
+<div class="srs-overlay" id="addSewaOverlay" style="display:none">
+  <div class="srs-modal" id="addSewaModal">
+    <div class="modal-head">
+      <h2>Add Sewa</h2>
+      <button class="x" onclick="closeAddSewa()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="srs-field">
+        <label>Sewa From Centre <span class="req">*</span></label>
+        <select class="srs-select" id="fromCentre">
+          <option value="">Select Centre</option>
+          <option>LUDHIANA-I</option><option>LUDHIANA-II</option><option>JAGRAON</option><option>KHANNA</option><option>MOGA</option>
+        </select>
+        <div class="help">Hierarchy of the sending centre drives all main reports.</div>
+      </div>
+      <div class="srs-field">
+        <label>Sewa Location</label>
+        <select class="srs-select" id="sewaLocation" onchange="onLocationChange()">
+          <option value="Beas">Beas</option>
+          <option value="MC">Major Centre</option>
+          <option value="OTB" selected>Other Than Beas</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Major Centre picker -->
+    <div class="grid-2" id="mcBlock" style="display:none">
+      <div class="srs-field">
+        <label>Major Centre <span class="req">*</span></label>
+        <select class="srs-select"><option value="">Select Major Centre</option><option>Bhota</option><option>Haridwar</option><option>Sikanderpur</option><option>Suratgarh</option></select>
+      </div>
+      <div></div>
+    </div>
+
+    <!-- Other Than Beas destination -->
+    <div id="otbBlock">
+      <div class="srs-field dest-field">
+        <label>Sewa Destination <span class="req">*</span>
+          <span class="label-links">
+            <a href="#" onclick="openPicker('browse');return false;">Browse hierarchy</a>
+            <a href="#" onclick="openPicker('other');return false;">Not a listed Satsang Place</a>
+          </span>
+        </label>
+        <div class="ac-wrap">
+          <input class="srs-input ac-input" id="destInput" autocomplete="off" placeholder="Type the Satsang Place name&hellip;"
+                 oninput="acInput()" onkeydown="acKey(event)" onfocus="acInput()">
+          <button class="ac-clear" id="acClear" style="display:none" onclick="clearDest()" title="Clear" type="button">&times;</button>
+          <div class="ac-list" id="acList" style="display:none"></div>
+        </div>
+        <div class="dest-path" id="destPath"></div>
+        <div class="err" id="destErr" style="display:none">Sewa Destination is required for Other Than Beas.</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="srs-field">
+        <label>Sewa Name <span class="req">*</span></label>
+        <select class="srs-select"><option value="">Select Sewa Name</option><option>Satsang Sewa</option><option>Langar Sewa</option><option>Parking Sewa</option><option>Construction Sewa</option></select>
+      </div>
+      <div class="srs-field">
+        <label>Sewa Type</label>
+        <select class="srs-select"><option>Scheduled</option><option>Additional</option></select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="srs-field">
+        <label>Department</label>
+        <select class="srs-select"><option value="">Select Department</option><option>Langar</option><option>Watch &amp; Ward</option><option>Construction</option><option>Pandal</option></select>
+      </div>
+      <div class="srs-field">
+        <label>Sewadar Count</label>
+        <input class="srs-input" placeholder="Sewadar Count" disabled>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="srs-field"><label>Journey Start Date <span class="req">*</span></label><input class="srs-input" type="date"></div>
+      <div class="srs-field"><label>Sewa Start Date <span class="req">*</span></label><input class="srs-input" type="date"></div>
+    </div>
+    <div class="grid-2">
+      <div class="srs-field"><label>Sewa Start Time <span class="note-red">(When Sewa will Actually Start)</span> <span class="req">*</span></label><input class="srs-input" type="time"></div>
+      <div></div>
+    </div>
+    <div class="grid-2">
+      <div class="srs-field"><label>Sewa End Date <span class="req">*</span></label><input class="srs-input" type="date"></div>
+      <div class="srs-field"><label>Journey End Date <span class="req">*</span></label><input class="srs-input" type="date"></div>
+    </div>
+
+    <div class="sub-head">Other Details</div>
+    <div class="grid-3">
+      <div class="srs-field"><label>Incharge Name <span class="req">*</span></label><select class="srs-select"><option>Select a centre first</option></select></div>
+      <div class="srs-field"><label>Incharge Contact <span class="req">*</span></label><input class="srs-input" placeholder="Select the incharge first" disabled></div>
+      <div class="srs-field"><label>Vehicle Type</label><select class="srs-select"><option>Select Vehicle Type</option><option>Bus</option><option>Tempo Traveller</option><option>Car</option></select></div>
+    </div>
+    <div class="grid-3">
+      <div class="srs-field"><label>Vehicle Number</label><input class="srs-input" placeholder="Vehicle Number"></div>
+      <div class="srs-field"><label>Driver Name</label><input class="srs-input" placeholder="Driver Name"></div>
+      <div class="srs-field"><label>Journey Start Time</label><input class="srs-input" type="time"></div>
+    </div>
+    <div class="srs-field"><label>Remarks</label><textarea class="srs-input" rows="3" maxlength="255" placeholder="Remarks" style="width:100%;resize:vertical"></textarea></div>
+
+    <div class="footer">
+      <button class="srs-btn outline" onclick="closeAddSewa()">Cancel</button>
+      <button class="srs-btn" onclick="saveSewa()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DESTINATION PICKER POP-UP ============ -->
+<div class="srs-overlay" id="pickerOverlay" style="display:none">
+  <div class="srs-modal picker" id="pickerModal">
+    <div class="modal-head">
+      <h2 id="pickerTitle">Browse by Hierarchy</h2>
+      <button class="x" onclick="closePicker()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="srs-tabs picker-tabs">
+      <button id="tabBrowse" class="active" onclick="switchTab('browse')">Browse by Hierarchy</button>
+      <button id="tabOther" onclick="switchTab('other')">Not a Listed Satsang Place</button>
+    </div>
+
+    <!-- BROWSE -->
+    <div id="paneBrowse">
+      <div class="zone-row">
+        <span class="zone-lbl">Zone</span>
+        <div class="zone-chips" id="zoneChips"></div>
+        <div class="trail" id="trail"></div>
+      </div>
+      <div class="bsteps" id="bsteps"></div>
+      <div class="pane-foot-hint">Selecting a Satsang Place closes this window and fills the destination.</div>
+    </div>
+
+    <!-- NOT A LISTED SATSANG PLACE -->
+    <div id="paneOther" style="display:none">
+      <div class="other-steps">
+        <div class="ostep">
+          <div class="ostep-n">1</div>
+          <div class="ostep-b">
+            <label class="olabel">Where is the sewa going? <span class="req">*</span></label>
+            <div class="ac-wrap">
+              <input class="srs-input" id="otherName" autocomplete="off" placeholder="Write the destination in full &mdash; e.g. Jhajjar Mela Ground"
+                     oninput="otherNameInput()" onkeydown="if(event.key==='Escape')hideDup()">
+              <div class="ac-list" id="dupList" style="display:none"></div>
+            </div>
+            <div class="ohint" id="dupHint">If it is a Satsang Place, pick it from the suggestions instead &mdash; that keeps it out of the review queue.</div>
+          </div>
+        </div>
+
+        <div class="ostep">
+          <div class="ostep-n">2</div>
+          <div class="ostep-b">
+            <label class="olabel">Where is it? <span class="req">*</span></label>
+            <div class="grid-2 tight">
+              <div><select class="srs-select" id="otherState" onchange="validateOther()"></select></div>
+              <div><input class="srs-input" id="otherDistrict" placeholder="District" oninput="validateOther()"></div>
+            </div>
+            <div class="ohint">Without State and District the entry cannot appear in any area-wise or state-wise report.</div>
+          </div>
+        </div>
+
+        <div class="ostep">
+          <div class="ostep-n">3</div>
+          <div class="ostep-b">
+            <label class="olabel">Nearest Satsang Place <span class="opt-tag">optional</span></label>
+            <div class="ac-wrap">
+              <input class="srs-input" id="otherNearest" autocomplete="off" placeholder="Start typing &mdash; helps the Zonal Office map this later"
+                     oninput="nearestInput()" onkeydown="if(event.key==='Escape')hideNearest()">
+              <div class="ac-list" id="nearList" style="display:none"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview" id="otherPreview">
+        <span class="pv-lbl">Will be saved as</span>
+        <span class="pv-body" id="pvBody">&mdash;</span>
+        <span class="srs-badge assigned">Needs Mapping</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="foot-hint" id="footHint"></span>
+      <button class="srs-btn outline" onclick="closePicker()">Cancel</button>
+      <button class="srs-btn" id="btnSelect" onclick="confirmSelection()" disabled>Use This Destination</button>
+    </div>
+  </div>
+</div>
+
+<div class="srs-toast" id="toast" style="display:none">Saved successfully</div>
+
+<script>
+var SP_DATA = [["BAHADARPUR (UK)","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["BARKOT","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["CHAMBA (DEHRADUN)","DEHRADUN","UTTARAKHAND","POINT",""],["CHHERAPDHAR","DEHRADUN","UTTARAKHAND","POINT",""],["CHINYALI SOUR","DEHRADUN","UTTARAKHAND","POINT",""],["DEHRADUN","DEHRADUN","UTTARAKHAND","CENTRE",""],["DEHRADUN-II (PREM NAGAR)","DEHRADUN","UTTARAKHAND","POINT",""],["DEHRADUN-III","DEHRADUN","UTTARAKHAND","POINT",""],["DIMCHILANI","DEHRADUN","UTTARAKHAND","POINT",""],["DOIWALA","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["FAKOT","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["GHANSALI","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["HULANKHAL","DEHRADUN","UTTARAKHAND","POINT",""],["KALAP","DEHRADUN","UTTARAKHAND","POINT",""],["KANDARSYUN","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["KANSERU","DEHRADUN","UTTARAKHAND","POINT",""],["KASMOLI","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["KHADI","DEHRADUN","UTTARAKHAND","POINT",""],["KHANYASINI","DEHRADUN","UTTARAKHAND","POINT",""],["KHUSHALPUR","DEHRADUN","UTTARAKHAND","CENTRE",""],["KOTRA KALYANPUR","DEHRADUN","UTTARAKHAND","POINT",""],["MADAN NEGI","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["MORI","DEHRADUN","UTTARAKHAND","POINT",""],["MUSSOORIE","DEHRADUN","UTTARAKHAND","CENTRE",""],["NAGESHWAR SAUD","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["NAKOT","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["NAUGAON (UK)","DEHRADUN","UTTARAKHAND","POINT",""],["NAYA GAON (PELIO)","DEHRADUN","UTTARAKHAND","POINT",""],["NEW TEHRI","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["PILANIDHAR","DEHRADUN","UTTARAKHAND","POINT",""],["PUROLA","DEHRADUN","UTTARAKHAND","POINT",""],["RAIWALA","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["RAMGARH (DEHRADUN)","DEHRADUN","UTTARAKHAND","POINT",""],["RISHIKESH","DEHRADUN","UTTARAKHAND","CENTRE",""],["SANKARI","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["SODA SAROLI","DEHRADUN","UTTARAKHAND","POINT",""],["THANGDHAR","DEHRADUN","UTTARAKHAND","POINT",""],["THAULDHAR","DEHRADUN","UTTARAKHAND","SUB CENTRE",""],["TIKOCHI","DEHRADUN","UTTARAKHAND","POINT",""],["TIPPER PUR","DEHRADUN","UTTARAKHAND","POINT",""],["VIKAS NAGAR","DEHRADUN","UTTARAKHAND","CENTRE",""],["AMBEDKAR NAGAR","DELHI","DELHI","CENTRE",""],["ASHOK NAGAR","DELHI","DELHI","CENTRE",""],["ASHOK VIHAR","DELHI","DELHI","CENTRE",""],["BHALSWA","DELHI","DELHI","SUB CENTRE",""],["BHATI","DELHI","DELHI","MAJOR CENTRE",""],["BIJWASAN","DELHI","DELHI","POINT",""],["CHITRAKOOT","DELHI","DELHI","CENTRE",""],["DARYA GANJ","DELHI","DELHI","SUB CENTRE",""],["DILSHAD GARDEN","DELHI","DELHI","CENTRE",""],["DWARKA","DELHI","DELHI","CENTRE",""],["GEETA COLONY","DELHI","DELHI","CENTRE",""],["JAITPUR","DELHI","DELHI","CENTRE",""],["JANAKPURI","DELHI","DELHI","CENTRE",""],["KARALA","DELHI","DELHI","CENTRE",""],["KARKARDOOMA","DELHI","DELHI","CENTRE",""],["LAJPAT NAGAR","DELHI","DELHI","CENTRE",""],["LODHI COLONY","DELHI","DELHI","CENTRE",""],["MAYUR VIHAR","DELHI","DELHI","CENTRE",""],["MAYUR VIHAR (PHASE-I EXT.)","DELHI","DELHI","CENTRE",""],["MOHAN GARDEN","DELHI","DELHI","CENTRE",""],["MUNDKA","DELHI","DELHI","POINT",""],["NAJAFGARH","DELHI","DELHI","CENTRE",""],["NANGLOI","DELHI","DELHI","CENTRE",""],["NARELA","DELHI","DELHI","CENTRE",""],["PASCHIM VIHAR","DELHI","DELHI","CENTRE",""],["PITAMPURA (E)","DELHI","DELHI","SUB CENTRE",""],["POOTH KHURD","DELHI","DELHI","CENTRE",""],["PRIYA DARSHANI VIHAR","DELHI","DELHI","CENTRE",""],["PUSA ROAD","DELHI","DELHI","CENTRE",""],["QADIPUR","DELHI","DELHI","CENTRE",""],["R.K. PURAM","DELHI","DELHI","CENTRE",""],["RADIO COLONY","DELHI","DELHI","CENTRE",""],["RANAJI ENCLAVE","DELHI","DELHI","CENTRE",""],["RANI BAGH","DELHI","DELHI","CENTRE",""],["ROHINI","DELHI","DELHI","CENTRE",""],["SONIA VIHAR","DELHI","DELHI","CENTRE",""],["SULTAN PURI","DELHI","DELHI","CENTRE",""],["UTTAM NAGAR","DELHI","DELHI","CENTRE",""],["VASANT KUNJ","DELHI","DELHI","SUB CENTRE",""],["VIKAS PURI","DELHI","DELHI","CENTRE",""],["ALIPUR","FATEHGARH SAHIB","PUNJAB","POINT",""],["AMLOH","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["BASSI PATHANA","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["BUGGA KALAN","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["CHOLTI KHERI","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["CHUNNI BADALI","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["DABHALI","FATEHGARH SAHIB","PUNJAB","POINT",""],["DUPHERA","FATEHGARH SAHIB","PUNJAB","SUB CENTRE",""],["JAKHWALI","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["KHAMANON  MANDI","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["KHERI MULLANPUR","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["KHERI NAUDH SINGH","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["LOHAR MAJRA","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["MACHRAI KHURD","FATEHGARH SAHIB","PUNJAB","POINT",""],["MANDI GOBINDGARH","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["MANELA","FATEHGARH SAHIB","PUNJAB","SUB CENTRE",""],["NANDPUR KALAUR","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["NARAINGARH BHOLIA","FATEHGARH SAHIB","PUNJAB","POINT",""],["REONA UCHA","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["SANGATPUR SODHIAN","FATEHGARH SAHIB","PUNJAB","SUB CENTRE",""],["SANGHOL","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["SIRHIND","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["TARKHERI KHURD","FATEHGARH SAHIB","PUNJAB","CENTRE",""],["ANNEKI KHURD","HARIDWAR","UTTARAKHAND","SUB CENTRE",""],["BADHERI BUJURG","HARIDWAR","UTTARAKHAND","CENTRE",""],["BELDI SALHAPUR","HARIDWAR","UTTARAKHAND","POINT",""],["BHALSWAGAJ","HARIDWAR","UTTARAKHAND","CENTRE",""],["DADA MANDI","HARIDWAR","UTTARAKHAND","SUB CENTRE",""],["DHANAURA","HARIDWAR","UTTARAKHAND","CENTRE",""],["DUDHLA","HARIDWAR","UTTARAKHAND","POINT",""],["GURKUL NARSAN","HARIDWAR","UTTARAKHAND","POINT",""],["HALLU MAJRA","HARIDWAR","UTTARAKHAND","CENTRE",""],["HARIDWAR-I (LAKSAR ROAD)","HARIDWAR","UTTARAKHAND","CENTRE",""],["HARIDWAR-II (DELHI ROAD)","HARIDWAR","UTTARAKHAND","CENTRE",""],["HARIDWAR-III (RISHIKESH ROAD)","HARIDWAR","UTTARAKHAND","POINT",""],["HARIDWAR-IV (NAZIBABAD ROAD)","HARIDWAR","UTTARAKHAND","POINT",""],["HARJOLI (JAT)","HARIDWAR","UTTARAKHAND","POINT",""],["JHABRERI KALAN","HARIDWAR","UTTARAKHAND","POINT",""],["JHANDI CHAUR","HARIDWAR","UTTARAKHAND","SUB CENTRE",""],["KABOOLPUR RAIGHATI","HARIDWAR","UTTARAKHAND","POINT",""],["KOTDWAR","HARIDWAR","UTTARAKHAND","CENTRE",""],["LAKHNOTA","HARIDWAR","UTTARAKHAND","CENTRE",""],["LAKSAR","HARIDWAR","UTTARAKHAND","CENTRE",""],["Lalchandwala","HARIDWAR","UTTARAKHAND","POINT",""],["Lansdowne","HARIDWAR","UTTARAKHAND","CENTRE",""],["MANGALORE (UK)","HARIDWAR","UTTARAKHAND","SUB CENTRE",""],["PAURI","HARIDWAR","UTTARAKHAND","SUB CENTRE",""],["PILI PADAO","HARIDWAR","UTTARAKHAND","POINT",""],["RAISI MAHARAJPUR KALAN","HARIDWAR","UTTARAKHAND","CENTRE",""],["RAMNAGAR (UK)","HARIDWAR","UTTARAKHAND","CENTRE",""],["ROORKEE-I (SAHARANPUR ROAD)","HARIDWAR","UTTARAKHAND","CENTRE",""],["ROORKEE-II (LAKSAR ROAD)","HARIDWAR","UTTARAKHAND","CENTRE",""],["SATPULI","HARIDWAR","UTTARAKHAND","POINT",""],["SRINAGAR (UK)","HARIDWAR","UTTARAKHAND","SUB CENTRE",""],["TALLA GANJERH","HARIDWAR","UTTARAKHAND","SUB CENTRE",""],["TANDA HASSAN GARH","HARIDWAR","UTTARAKHAND","SUB CENTRE",""],["AHMEDGARH","LUDHIANA","PUNJAB","CENTRE",""],["BARAICH","LUDHIANA","PUNJAB","CENTRE",""],["BARUNDI","LUDHIANA","PUNJAB","POINT",""],["BEHLOLPUR (LDH)","LUDHIANA","PUNJAB","CENTRE",""],["BHAROWAL KALAN","LUDHIANA","PUNJAB","CENTRE",""],["BHUKHRI","LUDHIANA","PUNJAB","CENTRE",""],["BOOTHGARH","LUDHIANA","PUNJAB","CENTRE",""],["CHAUNTA","LUDHIANA","PUNJAB","CENTRE",""],["CHHAPAR","LUDHIANA","PUNJAB","POINT",""],["DORAHA MANDI","LUDHIANA","PUNJAB","CENTRE",""],["GHUDANI KALAN","LUDHIANA","PUNJAB","CENTRE",""],["GOH","LUDHIANA","PUNJAB","CENTRE",""],["GURM","LUDHIANA","PUNJAB","CENTRE",""],["HAMBRAN","LUDHIANA","PUNJAB","CENTRE",""],["HATHUR","LUDHIANA","PUNJAB","CENTRE",""],["JAGRAON","LUDHIANA","PUNJAB","CENTRE",""],["JARGARI","LUDHIANA","PUNJAB","POINT",""],["JASSOWAL","LUDHIANA","PUNJAB","CENTRE",""],["JEONEWAL","LUDHIANA","PUNJAB","CENTRE",""],["KAMALPURA","LUDHIANA","PUNJAB","CENTRE",""],["KATANI KHURD","LUDHIANA","PUNJAB","SUB CENTRE",""],["KATCHA MACHHIWARA","LUDHIANA","PUNJAB","CENTRE",""],["KAUNKE KALAN","LUDHIANA","PUNJAB","SUB CENTRE",""],["KHANNA","LUDHIANA","PUNJAB","CENTRE",""],["KHERI BEELAH","LUDHIANA","PUNJAB","CENTRE",""],["KOHARA","LUDHIANA","PUNJAB","SUB CENTRE",""],["LOPON","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-I (HAMBRAN ROAD)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-II (MUNDIAN KALAN)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-III (GAUNSGARH)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-IV (LOHARA)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-IX (GILL)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-V (QADIYAN)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-VI (LALTON KALAN)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-VII (KAILASH NAGAR)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-VIII (TIBBA ROAD)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-X (NOORWALA ROAD)","LUDHIANA","PUNJAB","CENTRE",""],["LUDHIANA-XI (LADIAN KALAN)","LUDHIANA","PUNJAB","CENTRE",""],["MACHHIWARA","LUDHIANA","PUNJAB","CENTRE",""],["MALAUDH","LUDHIANA","PUNJAB","CENTRE",""],["MANDIALA KALAN","LUDHIANA","PUNJAB","CENTRE",""],["MANKI","LUDHIANA","PUNJAB","CENTRE",""],["MEHMA SINGH WALA","LUDHIANA","PUNJAB","SUB CENTRE",""],["MULLANPUR","LUDHIANA","PUNJAB","CENTRE",""],["NURPUR BET","LUDHIANA","PUNJAB","CENTRE",""],["PAYAL","LUDHIANA","PUNJAB","CENTRE",""],["PRITHIPUR","LUDHIANA","PUNJAB","SUB CENTRE",""],["RAIKOT","LUDHIANA","PUNJAB","CENTRE",""],["RAJEWAL","LUDHIANA","PUNJAB","CENTRE",""],["RAUNI (LUDHIANA)","LUDHIANA","PUNJAB","CENTRE",""],["SAHNEWAL","LUDHIANA","PUNJAB","CENTRE",""],["SAMRALA","LUDHIANA","PUNJAB","CENTRE",""],["SARABHA TOOSA","LUDHIANA","PUNJAB","CENTRE",""],["SIAHAR","LUDHIANA","PUNJAB","CENTRE",""],["SIDHWAN BET","LUDHIANA","PUNJAB","CENTRE",""],["SUDHAR BUDHEL","LUDHIANA","PUNJAB","CENTRE",""],["TIHARA","LUDHIANA","PUNJAB","CENTRE",""],["Test Centre1","LUDHIANA","PUNJAB","CENTRE",""],["UKSI","LUDHIANA","PUNJAB","CENTRE",""],["ADAM KE","MANSA","PUNJAB","SUB CENTRE",""],["BARETA","MANSA","PUNJAB","CENTRE",""],["BARNALA","MANSA","PUNJAB","CENTRE",""],["BARNALA-II (HANDIAYA)","MANSA","PUNJAB","CENTRE",""],["BHAINI BAGHA","MANSA","PUNJAB","POINT",""],["BHIKHI","MANSA","PUNJAB","CENTRE",""],["BOHA","MANSA","PUNJAB","CENTRE",""],["BUDHLADA","MANSA","PUNJAB","CENTRE",""],["BUGRA","MANSA","PUNJAB","POINT",""],["CHEEMA","MANSA","PUNJAB","POINT",""],["DALEL SINGH WALA","MANSA","PUNJAB","SUB CENTRE",""],["DHANAULA","MANSA","PUNJAB","CENTRE",""],["GAMIWALA","MANSA","PUNJAB","CENTRE",""],["GEHAL","MANSA","PUNJAB","CENTRE",""],["GURRADI","MANSA","PUNJAB","POINT",""],["JHUNIR","MANSA","PUNJAB","POINT",""],["KARANDI","MANSA","PUNJAB","CENTRE",""],["KHARA (PB)","MANSA","PUNJAB","POINT",""],["MALKON","MANSA","PUNJAB","CENTRE",""],["MANSA","MANSA","PUNJAB","CENTRE",""],["MEHAL KALAN","MANSA","PUNJAB","CENTRE",""],["MOOSA","MANSA","PUNJAB","POINT",""],["PAKHO KALAN","MANSA","PUNJAB","CENTRE",""],["RAISAR PATIALA","MANSA","PUNJAB","SUB CENTRE",""],["RANGIAN","MANSA","PUNJAB","CENTRE",""],["REOND KALAN","MANSA","PUNJAB","CENTRE",""],["SARDULGARH","MANSA","PUNJAB","CENTRE",""],["SEHNA","MANSA","PUNJAB","CENTRE",""],["TAHLIAN","MANSA","PUNJAB","SUB CENTRE",""],["TAPA","MANSA","PUNJAB","CENTRE",""],["THULIWAL","MANSA","PUNJAB","CENTRE",""],["BALTANA","MOHALI","PUNJAB","CENTRE",""],["BANUR","MOHALI","PUNJAB","CENTRE",""],["BARAULI","MOHALI","PUNJAB","SUB CENTRE",""],["BASMA","MOHALI","PUNJAB","CENTRE",""],["CHOLTA KHURD","MOHALI","PUNJAB","SUB CENTRE",""],["DHAKORAN KALAN","MOHALI","PUNJAB","POINT",""],["GHARUAN","MOHALI","PUNJAB","SUB CENTRE",""],["GHOLU MAJRA","MOHALI","PUNJAB","SUB CENTRE",""],["GOBINDGARH (SANETTA)","MOHALI","PUNJAB","CENTRE",""],["HAMAYUNPUR TISAMBLY","MOHALI","PUNJAB","CENTRE",""],["HARIPUR HINDUAN","MOHALI","PUNJAB","CENTRE",""],["JAROUT","MOHALI","PUNJAB","CENTRE",""],["KHARAR","MOHALI","PUNJAB","CENTRE",""],["KHERA MANAKPUR","MOHALI","PUNJAB","CENTRE",""],["KHIZRABAD","MOHALI","PUNJAB","SUB CENTRE",""],["KURALI","MOHALI","PUNJAB","CENTRE",""],["KURARI","MOHALI","PUNJAB","POINT",""],["LALRU","MOHALI","PUNJAB","CENTRE",""],["MACHHLI KALAN","MOHALI","PUNJAB","CENTRE",""],["MALIKPUR JAULA","MOHALI","PUNJAB","CENTRE",""],["MOHALI","MOHALI","PUNJAB","MAJOR CENTRE",""],["MOTE MAJRA","MOHALI","PUNJAB","SUB CENTRE",""],["NEW CHANDIGARH","MOHALI","PUNJAB","CENTRE",""],["SAMGOLI","MOHALI","PUNJAB","CENTRE",""],["TEWAR","MOHALI","PUNJAB","POINT",""],["ZIRAKPUR","MOHALI","PUNJAB","CENTRE",""],["NEW CHANDIGARH (MULLANPUR GARIBDASS)","MULLANPUR GARIBDASS","PUNJAB","CENTRE",""],["AJRAWAR","PATIALA-A","PUNJAB","CENTRE",""],["BAKHSHIWALA","PATIALA-A","PUNJAB","CENTRE",""],["BHADSON","PATIALA-A","PUNJAB","CENTRE",""],["BHOREY","PATIALA-A","PUNJAB","CENTRE",""],["BINAHERI","PATIALA-A","PUNJAB","CENTRE",""],["BOHARPUR JANHERIAN","PATIALA-A","PUNJAB","CENTRE",""],["DHINDSA","PATIALA-A","PUNJAB","CENTRE",""],["GHAGGAR SARAI","PATIALA-A","PUNJAB","CENTRE",""],["GHANAUR","PATIALA-A","PUNJAB","CENTRE",""],["GHANURKI","PATIALA-A","PUNJAB","CENTRE",""],["GHARAMA KALAN","PATIALA-A","PUNJAB","CENTRE",""],["JANSUI","PATIALA-A","PUNJAB","CENTRE",""],["KAIDUPUR AGOUL","PATIALA-A","PUNJAB","CENTRE",""],["KAPURI","PATIALA-A","PUNJAB","CENTRE",""],["LANG","PATIALA-A","PUNJAB","CENTRE",""],["MANDAUR","PATIALA-A","PUNJAB","CENTRE",""],["MANDIANA","PATIALA-A","PUNJAB","CENTRE",""],["MEHARGARH BATTI","PATIALA-A","PUNJAB","CENTRE",""],["MEHMADPUR (PB)","PATIALA-A","PUNJAB","CENTRE",""],["NABHA","PATIALA-A","PUNJAB","CENTRE",""],["NARMANA","PATIALA-A","PUNJAB","SUB CENTRE",""],["PAHARPUR","PATIALA-A","PUNJAB","CENTRE",""],["PATIALA-I (RAJPURA ROAD)","PATIALA-A","PUNJAB","CENTRE",""],["RAJPURA (PATIALA)","PATIALA-A","PUNJAB","CENTRE",""],["RAJPURA KHERI JATTAN","PATIALA-A","PUNJAB","CENTRE",""],["REETH KHERI","PATIALA-A","PUNJAB","CENTRE",""],["SEHRA","PATIALA-A","PUNJAB","CENTRE",""],["UNTSAR","PATIALA-A","PUNJAB","CENTRE",""],["BADSHAHPUR","PATIALA-B","PUNJAB","CENTRE",""],["BALBERA","PATIALA-B","PUNJAB","CENTRE",""],["BINJAL","PATIALA-B","PUNJAB","CENTRE",""],["BRASS","PATIALA-B","PUNJAB","CENTRE",""],["DAKALA","PATIALA-B","PUNJAB","CENTRE",""],["DAROLI (PATIALA)","PATIALA-B","PUNJAB","CENTRE",""],["DEVIGARH","PATIALA-B","PUNJAB","CENTRE",""],["GOBINDPURA SAGRA","PATIALA-B","PUNJAB","CENTRE",""],["GULARH","PATIALA-B","PUNJAB","POINT",""],["KADRABAD","PATIALA-B","PUNJAB","CENTRE",""],["KHERKI","PATIALA-B","PUNJAB","CENTRE",""],["KULLARAN","PATIALA-B","PUNJAB","CENTRE",""],["LUTKI MAJRA","PATIALA-B","PUNJAB","CENTRE",""],["MAGHAR SAHIB","PATIALA-B","PUNJAB","CENTRE",""],["PALAKHA","PATIALA-B","PUNJAB","CENTRE",""],["PATIALA-II (RAUNI)","PATIALA-B","PUNJAB","CENTRE",""],["PATIALA-III (SULLAR)","PATIALA-B","PUNJAB","CENTRE",""],["PATIALA-IV (SIRHIND ROAD)","PATIALA-B","PUNJAB","CENTRE",""],["PATRAN","PATIALA-B","PUNJAB","CENTRE",""],["PUNIA","PATIALA-B","PUNJAB","CENTRE",""],["RAJGARH (PATIALA)","PATIALA-B","PUNJAB","CENTRE",""],["SALEMPUR BRAHMANA","PATIALA-B","PUNJAB","CENTRE",""],["SAMANA-I","PATIALA-B","PUNJAB","CENTRE",""],["SAMANA-II","PATIALA-B","PUNJAB","CENTRE",""],["SANAUR","PATIALA-B","PUNJAB","CENTRE",""],["SHAHPUR","PATIALA-B","PUNJAB","CENTRE",""],["SHATRANA","PATIALA-B","PUNJAB","CENTRE",""],["SONDHEWAL","PATIALA-B","PUNJAB","CENTRE",""],["TARAURA KALAN","PATIALA-B","PUNJAB","CENTRE",""],["ULTPUR","PATIALA-B","PUNJAB","CENTRE",""],["ABIANA KALAN","ROPAR","PUNJAB","CENTRE",""],["AGAMPUR","ROPAR","PUNJAB","CENTRE",""],["BHANAM","ROPAR","PUNJAB","CENTRE",""],["BHANGAL","ROPAR","PUNJAB","CENTRE",""],["BHARATGARH","ROPAR","PUNJAB","CENTRE",""],["CHAMKAUR SAHIB","ROPAR","PUNJAB","CENTRE",""],["DAROLI","ROPAR","PUNJAB","CENTRE",""],["GHANAULI","ROPAR","PUNJAB","CENTRE",""],["KAHANPUR KHUHI","ROPAR","PUNJAB","CENTRE",""],["KHOKHAR","ROPAR","PUNJAB","CENTRE",""],["KIRATPUR SAHIB","ROPAR","PUNJAB","CENTRE",""],["MAURA","ROPAR","PUNJAB","SUB CENTRE",""],["MORINDA","ROPAR","PUNJAB","CENTRE",""],["NANGAL (ROPAR)","ROPAR","PUNJAB","CENTRE",""],["NURPUR BEDI","ROPAR","PUNJAB","CENTRE",""],["RAMGARH PURKHALI","ROPAR","PUNJAB","CENTRE",""],["ROPAR","ROPAR","PUNJAB","CENTRE",""],["SALAPUR","ROPAR","PUNJAB","POINT",""],["SHEKHUPUR (ROPAR)","ROPAR","PUNJAB","CENTRE",""],["SUKHSAL","ROPAR","PUNJAB","CENTRE",""],["TIBBA NANGAL","ROPAR","PUNJAB","CENTRE",""],["ALMORA","RUDRAPUR","UTTARAKHAND","POINT",""],["ARJUNPUR","RUDRAPUR","UTTARAKHAND","CENTRE",""],["BANBASA","RUDRAPUR","UTTARAKHAND","POINT",""],["BANNAKHERA","RUDRAPUR","UTTARAKHAND","CENTRE",""],["BARA","RUDRAPUR","UTTARAKHAND","POINT",""],["BAREILLY NAGAR-II","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["BARHANI","RUDRAPUR","UTTARAKHAND","POINT",""],["BAZPUR","RUDRAPUR","UTTARAKHAND","CENTRE",""],["BERIA DOULAT","RUDRAPUR","UTTARAKHAND","POINT",""],["BHAGCHURI","RUDRAPUR","UTTARAKHAND","CENTRE",""],["BINDHU KHATTA","RUDRAPUR","UTTARAKHAND","POINT",""],["BUDHA FARM","RUDRAPUR","UTTARAKHAND","CENTRE",""],["BUSGHAR","RUDRAPUR","UTTARAKHAND","CENTRE",""],["DARAU","RUDRAPUR","UTTARAKHAND","POINT",""],["DEVIPUR","RUDRAPUR","UTTARAKHAND","POINT",""],["DHAKIA","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["DHAYANPUR","RUDRAPUR","UTTARAKHAND","CENTRE",""],["GADARPUR","RUDRAPUR","UTTARAKHAND","CENTRE",""],["GARHINEGI","RUDRAPUR","UTTARAKHAND","CENTRE",""],["GULARBHOJ","RUDRAPUR","UTTARAKHAND","CENTRE",""],["HALDUA SHAHU","RUDRAPUR","UTTARAKHAND","POINT",""],["HALDWANI","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["ITUWA","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["JASPUR","RUDRAPUR","UTTARAKHAND","CENTRE",""],["JHANKAT","RUDRAPUR","UTTARAKHAND","POINT",""],["JOGIPUR","RUDRAPUR","UTTARAKHAND","POINT",""],["KASHIPUR","RUDRAPUR","UTTARAKHAND","CENTRE",""],["KATHGODAM","RUDRAPUR","UTTARAKHAND","POINT",""],["KHARMASA","RUDRAPUR","UTTARAKHAND","POINT",""],["KHATI GAUN TALLISAR","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["KHATIMA","RUDRAPUR","UTTARAKHAND","CENTRE",""],["KICHHA","RUDRAPUR","UTTARAKHAND","CENTRE",""],["LOHA GHAT","RUDRAPUR","UTTARAKHAND","POINT",""],["MUKANDPUR (UK)","RUDRAPUR","UTTARAKHAND","POINT",""],["MURLIWALA","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["NAINITAL","RUDRAPUR","UTTARAKHAND","CENTRE",""],["NANAKMATTA","RUDRAPUR","UTTARAKHAND","CENTRE",""],["PAIGA","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["PIRUMADARA","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["PITHORAGARH","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["RAGHULIA","RUDRAPUR","UTTARAKHAND","POINT",""],["RANIKHET","RUDRAPUR","UTTARAKHAND","POINT",""],["RUDRAPUR","RUDRAPUR","UTTARAKHAND","MAJOR CENTRE",""],["SITARGANJ","RUDRAPUR","UTTARAKHAND","CENTRE",""],["TEERATH NAGAR DAAM","RUDRAPUR","UTTARAKHAND","SUB CENTRE",""],["VIJAYPUR DHAMOLA","RUDRAPUR","UTTARAKHAND","POINT",""],["AKALGARH SUNAM","SANGRUR","PUNJAB","CENTRE",""],["AMARGARH (PB)","SANGRUR","PUNJAB","CENTRE",""],["BADALGARH (SANGRUR)","SANGRUR","PUNJAB","POINT",""],["BALIAN KHURANA","SANGRUR","PUNJAB","POINT",""],["BEAD IMAMGARH","SANGRUR","PUNJAB","POINT",""],["BHAI KE PISHORE","SANGRUR","PUNJAB","SUB CENTRE",""],["BHAINI MEHRAJ","SANGRUR","PUNJAB","CENTRE",""],["BHAWANIGARH","SANGRUR","PUNJAB","CENTRE",""],["BHUDAN","SANGRUR","PUNJAB","CENTRE",""],["CHANDU","SANGRUR","PUNJAB","POINT",""],["CHANNO","SANGRUR","PUNJAB","CENTRE",""],["CHAUNDA","SANGRUR","PUNJAB","CENTRE",""],["DHURI (SANGRUR)","SANGRUR","PUNJAB","CENTRE",""],["DUGRI","SANGRUR","PUNJAB","CENTRE",""],["FATEHGARH (SANGRUR)","SANGRUR","PUNJAB","POINT",""],["GANOTA","SANGRUR","PUNJAB","POINT",""],["GHARACHON","SANGRUR","PUNJAB","CENTRE",""],["HIMTANA","SANGRUR","PUNJAB","CENTRE",""],["ISSRA","SANGRUR","PUNJAB","CENTRE",""],["JAKHAL","SANGRUR","PUNJAB","CENTRE",""],["JAKHEPAL","SANGRUR","PUNJAB","CENTRE",""],["JHARON (CHEEMA MANDI)","SANGRUR","PUNJAB","CENTRE",""],["KAMALPUR","SANGRUR","PUNJAB","CENTRE",""],["KANGANWAL","SANGRUR","PUNJAB","CENTRE",""],["KANJLA","SANGRUR","PUNJAB","CENTRE",""],["KHADIAL","SANGRUR","PUNJAB","CENTRE",""],["KHANAURI","SANGRUR","PUNJAB","CENTRE",""],["LEHAL KALAN","SANGRUR","PUNJAB","CENTRE",""],["LEHRAGAGA","SANGRUR","PUNJAB","CENTRE",""],["LOHA KHERA","SANGRUR","PUNJAB","CENTRE",""],["LOHGARH (SANGRUR)","SANGRUR","PUNJAB","CENTRE",""],["LONGOWAL","SANGRUR","PUNJAB","CENTRE",""],["MAHAULI KALAN","SANGRUR","PUNJAB","CENTRE",""],["MAHORANA","SANGRUR","PUNJAB","CENTRE",""],["MAJHI","SANGRUR","PUNJAB","CENTRE",""],["MALERKOTLA","SANGRUR","PUNJAB","CENTRE",""],["MEEMSA","SANGRUR","PUNJAB","CENTRE",""],["MOONAK","SANGRUR","PUNJAB","CENTRE",""],["NAMOL","SANGRUR","PUNJAB","POINT",""],["NANDGARH","SANGRUR","PUNJAB","CENTRE",""],["NARAINGARH (SANGRUR)","SANGRUR","PUNJAB","CENTRE",""],["NILOWAL","SANGRUR","PUNJAB","CENTRE",""],["PANWAN","SANGRUR","PUNJAB","CENTRE",""],["SANDAUR","SANGRUR","PUNJAB","CENTRE",""],["SANGRUR -IV (EILWAL)","SANGRUR","PUNJAB","CENTRE",""],["SANGRUR-I (AKOI SAHIB)","SANGRUR","PUNJAB","CENTRE",""],["SANGRUR-II (DHURI GATE)","SANGRUR","PUNJAB","CENTRE",""],["SANGRUR-III (BADRUKHAN)","SANGRUR","PUNJAB","CENTRE",""],["SHADIHARI","SANGRUR","PUNJAB","CENTRE",""],["SHERON MODEL TOWN","SANGRUR","PUNJAB","CENTRE",""],["SHERPUR","SANGRUR","PUNJAB","CENTRE",""],["SULLAR GHARAT","SANGRUR","PUNJAB","CENTRE",""]];
+/* ---- SRS :: Other Than Beas destination picker (prototype) ---- */
+var ZONE_LOADED = 'Zone-III';
+var ZONES = ['Zone-II', 'Zone-III'];
+
+var STATES = [], AREAS = {}, SPS = {};
+(function buildIndex() {
+  var seenS = {}, seenA = {};
+  for (var i = 0; i < SP_DATA.length; i++) {
+    var r = SP_DATA[i], sp = r[0], area = r[1], st = r[2];
+    if (!seenS[st]) { seenS[st] = 1; STATES.push(st); AREAS[st] = []; }
+    var key = st + '||' + area;
+    if (!seenA[key]) { seenA[key] = 1; AREAS[st].push(area); SPS[key] = []; }
+    SPS[key].push(r);
+  }
+  STATES.sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+  for (var s in AREAS) { AREAS[s].sort(); }
+  for (var k in SPS) { SPS[k].sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }); }
+})();
+
+function tc(s) {
+  if (!s) return '';
+  return String(s).toLowerCase().replace(/\b([a-z])/g, function (m, c) { return c.toUpperCase(); })
+    .replace(/\bUt-\s*/i, 'UT &ndash; ').replace(/\bI\b/g, 'I').replace(/\bIi\b/g, 'II').replace(/\bIii\b/g, 'III');
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function hl(txt, q) {
+  var t = esc(tc(txt)); if (!q) return t;
+  var i = t.toLowerCase().indexOf(q.toLowerCase());
+  if (i < 0) return t;
+  return t.slice(0, i) + '<mark>' + t.slice(i, i + q.length) + '</mark>' + t.slice(i + q.length);
+}
+
+/* ---------- state ---------- */
+var pending = null, chosen = null;
+var bZone = 'Zone-III', bState = null, bArea = null;
+
+/* ---------- Add Sewa ---------- */
+function openAddSewa() { document.getElementById('addSewaOverlay').style.display = 'flex'; onLocationChange(); }
+function closeAddSewa() { document.getElementById('addSewaOverlay').style.display = 'none'; }
+
+function onLocationChange() {
+  var v = document.getElementById('sewaLocation').value;
+  document.getElementById('otbBlock').style.display = (v === 'OTB') ? 'block' : 'none';
+  document.getElementById('mcBlock').style.display = (v === 'MC') ? 'grid' : 'none';
+}
+
+function destLabel(c) { return c.other ? c.name : tc(c.sp); }
+function destPathText(c) {
+  if (!c) return '';
+  return c.other
+    ? 'Other Than Listed Satsang Places \u00b7 ' + tc(c.district) + ', ' + tc(c.state) + ' \u00b7 held for review'
+    : tc(c.area) + ' \u00b7 ' + tc(c.state) + ' \u00b7 ' + c.zone + ' \u00b7 ' + tc(c.type);
+}
+function paintChosen() {
+  var inp = document.getElementById('destInput'), path = document.getElementById('destPath');
+  var clr = document.getElementById('acClear');
+  if (!chosen) {
+    inp.classList.remove('ok'); inp.classList.remove('invalid');
+    clr.style.display = 'none';
+    path.className = 'dest-path hint';
+    path.innerHTML = 'Start typing &mdash; ' + SP_DATA.length.toLocaleString('en-IN') + ' Satsang Places. Zone, State and Area are picked up automatically.';
+    return;
+  }
+  inp.value = destLabel(chosen);
+  inp.classList.add('ok'); inp.classList.remove('invalid');
+  clr.style.display = 'block';
+  document.getElementById('destErr').style.display = 'none';
+  path.className = 'dest-path set';
+  path.textContent = destPathText(chosen);
+}
+function clearDest() {
+  chosen = null;
+  document.getElementById('destInput').value = '';
+  hideAC(); paintChosen();
+  document.getElementById('destInput').focus();
+}
+
+/* ---------- inline type-ahead (the 99% path) ---------- */
+var acHits = [], acIdx = -1;
+function acInput() {
+  var inp = document.getElementById('destInput'), q = inp.value.trim();
+  if (chosen && q !== destLabel(chosen)) { chosen = null; inp.classList.remove('ok'); document.getElementById('acClear').style.display = 'none'; }
+  if (chosen) { hideAC(); return; }
+  if (q.length < 2) { hideAC(); return; }
+  var lq = q.toLowerCase(); acHits = [];
+  for (var i = 0; i < SP_DATA.length && acHits.length < 60; i++) {
+    if (SP_DATA[i][0].toLowerCase().indexOf(lq) === 0) acHits.push(SP_DATA[i]);
+  }
+  if (acHits.length < 8) {
+    for (var j = 0; j < SP_DATA.length && acHits.length < 60; j++) {
+      var r = SP_DATA[j];
+      if (acHits.indexOf(r) < 0 && (r[0].toLowerCase().indexOf(lq) > 0 || r[1].toLowerCase().indexOf(lq) > -1 || r[4].toLowerCase().indexOf(lq) > -1)) acHits.push(r);
+    }
+  }
+  acIdx = acHits.length ? 0 : -1;
+  renderAC(q);
+}
+function renderAC(q) {
+  var box = document.getElementById('acList');
+  if (!acHits.length) {
+    box.innerHTML = '<div class="ac-none">No Satsang Place matches. Use <a href="#" onclick="openPicker(\'other\');return false;">Not a listed Satsang Place</a>.</div>';
+    box.style.display = 'block'; return;
+  }
+  var show = acHits.slice(0, 8);
+  box.innerHTML = show.map(function (r, n) {
+    return '<div class="ac-item' + (n === acIdx ? ' on' : '') + '" onmousedown="acPick(' + n + ')">' +
+      '<span class="ac-nm">' + hl(r[0], q) + '</span>' +
+      '<span class="ac-sub">' + esc(tc(r[1])) + ' \u00b7 ' + esc(tc(r[2])) + ' \u00b7 ' + ZONE_LOADED + '</span>' +
+      '<span class="ac-ty">' + esc(tc(r[3])) + '</span></div>';
+  }).join('') + (acHits.length > 8 ? '<div class="ac-more">' + (acHits.length >= 60 ? '60+' : acHits.length) + ' matches \u2014 keep typing, or <a href="#" onclick="openPicker(\'browse\');return false;">browse the hierarchy</a>.</div>' : '');
+  box.style.display = 'block';
+}
+function hideAC() { document.getElementById('acList').style.display = 'none'; acIdx = -1; }
+function acKey(ev) {
+  var box = document.getElementById('acList');
+  if (ev.key === 'Escape') { hideAC(); return; }
+  if (box.style.display === 'none' || !acHits.length) return;
+  var max = Math.min(acHits.length, 8) - 1;
+  if (ev.key === 'ArrowDown') { acIdx = acIdx >= max ? 0 : acIdx + 1; renderAC(document.getElementById('destInput').value.trim()); ev.preventDefault(); }
+  else if (ev.key === 'ArrowUp') { acIdx = acIdx <= 0 ? max : acIdx - 1; renderAC(document.getElementById('destInput').value.trim()); ev.preventDefault(); }
+  else if (ev.key === 'Enter') { if (acIdx > -1) { acPick(acIdx); ev.preventDefault(); } }
+}
+function acPick(n) {
+  var r = acHits[n];
+  chosen = { sp: r[0], area: r[1], state: r[2], type: r[3], fno: r[4], zone: ZONE_LOADED };
+  hideAC(); paintChosen();
+}
+document.addEventListener('click', function (e) {
+  var wraps = document.querySelectorAll('.ac-wrap');
+  for (var i = 0; i < wraps.length; i++) {
+    if (!wraps[i].contains(e.target)) {
+      var l = wraps[i].querySelector('.ac-list');
+      if (l) l.style.display = 'none';
+    }
+  }
+});
+
+function saveSewa() {
+  if (document.getElementById('sewaLocation').value === 'OTB' && !chosen) {
+    document.getElementById('destErr').style.display = 'block';
+    document.getElementById('destInput').classList.add('invalid');
+    document.getElementById('destInput').scrollIntoView({ block: 'center' });
+    return;
+  }
+  var from = document.getElementById('fromCentre').value || 'LUDHIANA-I';
+  rows.unshift({
+    from: from, loc: 'Other Than Beas',
+    dest: chosen ? (chosen.other ? chosen.name : tc(chosen.sp)) : '—',
+    sub: chosen ? (chosen.other ? 'Other Than Listed · ' + tc(chosen.state) : tc(chosen.area) + ' · ' + tc(chosen.state) + ' · ' + chosen.zone) : '',
+    start: '18 Dec 2026', count: 40, status: chosen && chosen.other ? 'review' : 'ok'
+  });
+  renderRows(); closeAddSewa();
+  var t = document.getElementById('toast'); t.style.display = 'block';
+  setTimeout(function () { t.style.display = 'none'; }, 3000);
+  chosen = null; paintChosen();
+}
+
+/* ---------- Picker ---------- */
+function openPicker(tab) {
+  hideAC();
+  pending = chosen ? JSON.parse(JSON.stringify(chosen)) : null;
+  document.getElementById('pickerOverlay').style.display = 'flex';
+  switchTab(tab || (pending && pending.other ? 'other' : 'browse'));
+}
+function closePicker() { document.getElementById('pickerOverlay').style.display = 'none'; }
+
+function switchTab(t) {
+  var isB = (t === 'browse');
+  document.getElementById('paneBrowse').style.display = isB ? 'block' : 'none';
+  document.getElementById('paneOther').style.display = isB ? 'none' : 'block';
+  document.getElementById('tabBrowse').classList.toggle('active', isB);
+  document.getElementById('tabOther').classList.toggle('active', !isB);
+  document.getElementById('pickerTitle').textContent = 'Select Sewa Destination';
+  document.getElementById('btnSelect').style.display = isB ? 'none' : 'inline-block';
+  if (isB) { renderZoneChips(); renderBrowse(); }
+  else { fillOtherStates(); validateOther(); setTimeout(function () { document.getElementById('otherName').focus(); }, 30); }
+  syncBtn();
+}
+function syncBtn() {
+  var ok = !!pending && pending.other && pending.name && pending.state && pending.district;
+  document.getElementById('btnSelect').disabled = !ok;
+  document.getElementById('footHint').innerHTML = ok ? '' : '';
+}
+
+/* --- browse: collapsing steps with wrapped grids --- */
+var openLevel = 'state';
+var filt = { state: '', area: '', sp: '' };
+
+function renderZoneChips() {
+  document.getElementById('zoneChips').innerHTML = ZONES.map(function (z) {
+    var live = (z === ZONE_LOADED);
+    return '<button class="zchip' + (z === bZone ? ' on' : '') + (live ? '' : ' empty') + '" onclick="setZone(\'' + z + '\')">' + z +
+      '<i>' + (live ? SP_DATA.length.toLocaleString('en-IN') : 'not loaded') + '</i></button>';
+  }).join('');
+}
+function setZone(z) { bZone = z; bState = null; bArea = null; filt = { state: '', area: '', sp: '' }; openLevel = 'state'; renderZoneChips(); renderBrowse(); }
+function setState(s) { bState = s; bArea = null; filt.area = ''; filt.sp = ''; openLevel = 'area'; renderBrowse(); }
+function setArea(a) { bArea = a; filt.sp = ''; openLevel = 'sp'; renderBrowse(); }
+function reopen(lvl) { openLevel = lvl; renderBrowse(); }
+
+function trail() {
+  var parts = [];
+  if (bState) parts.push('<a onclick="reopen(\'state\')">' + tc(bState) + '</a>');
+  if (bArea) parts.push('<a onclick="reopen(\'area\')">' + tc(bArea) + '</a>');
+  document.getElementById('trail').innerHTML = parts.length
+    ? parts.join('<span class="sep">›</span>') + '<button class="trail-x" onclick="setZone(bZone)">Reset</button>'
+    : '<span class="trail-tip">Pick a State, then an Area, then the Satsang Place.</span>';
+}
+
+function lvlItems(lvl) {
+  if (lvl === 'state') return bZone === ZONE_LOADED ? STATES.slice() : [];
+  if (lvl === 'area') return bState ? AREAS[bState].slice() : [];
+  return (bState && bArea) ? (SPS[bState + '||' + bArea] || []).slice() : [];
+}
+function itemLabel(lvl, it) { return lvl === 'sp' ? it[0] : it; }
+function itemSub(lvl, it) {
+  if (lvl === 'state') return AREAS[it].length + ' areas';
+  if (lvl === 'area') return (SPS[bState + '||' + it] || []).length + ' places';
+  return tc(it[3]);
+}
+function itemClick(lvl, it, i) {
+  if (lvl === 'state') return "setState('" + String(it).replace(/'/g, "\\'") + "')";
+  if (lvl === 'area') return "setArea('" + String(it).replace(/'/g, "\\'") + "')";
+  return 'pickAndClose(' + SP_DATA.indexOf(it) + ')';
+}
+
+function gridHTML(lvl) {
+  var q = (filt[lvl] || '').toLowerCase();
+  var items = lvlItems(lvl).filter(function (it) { return itemLabel(lvl, it).toLowerCase().indexOf(q) > -1; });
+  if (!items.length) return { n: 0, html: '<div class="bgrid-empty">No match. Clear the search or step back a level.</div>' };
+  return {
+    n: items.length,
+    html: items.map(function (it) {
+      return '<button class="bcell' + (lvl === 'sp' ? ' leaf' : '') + '" onclick="' + itemClick(lvl, it) + '">' +
+        '<span class="bt">' + tc(itemLabel(lvl, it)) + '</span><span class="bs">' + itemSub(lvl, it) + '</span></button>';
+    }).join('')
+  };
+}
+
+var LVL = { state: 'State', area: 'Area', sp: 'Satsang Place' };
+function renderBrowse() {
+  var chosenAt = { state: bState, area: bArea, sp: null };
+  var html = ['state', 'area', 'sp'].map(function (lvl) {
+    var ready = (lvl === 'state') ? (bZone === ZONE_LOADED) : (lvl === 'area' ? !!bState : !!bArea);
+    if (!ready) {
+      var why = (lvl === 'state') ? 'Zone-II master is not loaded in this prototype'
+        : (lvl === 'area' ? 'Select a State first' : 'Select an Area first');
+      return '<div class="bstep wait"><span class="bk">' + LVL[lvl] + '</span><span class="bw">' + why + '</span></div>';
+    }
+    if (openLevel !== lvl && chosenAt[lvl]) {
+      return '<div class="bstep done" onclick="reopen(\'' + lvl + '\')">' +
+        '<span class="bk">' + LVL[lvl] + '</span><span class="bv">' + tc(chosenAt[lvl]) + '</span>' +
+        '<span class="bc">Change</span></div>';
+    }
+    if (openLevel !== lvl) {
+      return '<div class="bstep idle" onclick="reopen(\'' + lvl + '\')"><span class="bk">' + LVL[lvl] + '</span>' +
+        '<span class="bw">' + lvlItems(lvl).length + ' to choose from</span><span class="bc">Open</span></div>';
+    }
+    var g = gridHTML(lvl);
+    return '<div class="bstep open"><div class="bhead"><span class="bk">' + LVL[lvl] + '</span>' +
+      '<input class="bsearch" id="f_' + lvl + '" value="' + esc(filt[lvl]) + '" placeholder="Search ' + LVL[lvl].toLowerCase() + '&hellip;" oninput="onFilt(\'' + lvl + '\',this.value)">' +
+      '<span class="bn" id="n_' + lvl + '">' + g.n + '</span></div>' +
+      '<div class="bgrid" id="g_' + lvl + '">' + g.html + '</div></div>';
+  }).join('');
+  document.getElementById('bsteps').innerHTML = html;
+  trail();
+  var f = document.getElementById('f_' + openLevel);
+  if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+}
+function onFilt(lvl, v) {
+  filt[lvl] = v;
+  var g = gridHTML(lvl);
+  document.getElementById('g_' + lvl).innerHTML = g.html;
+  document.getElementById('n_' + lvl).textContent = g.n;
+}
+function pickAndClose(idx) {
+  var r = SP_DATA[idx];
+  chosen = { sp: r[0], area: r[1], state: r[2], type: r[3], fno: r[4], zone: ZONE_LOADED };
+  paintChosen(); closePicker();
+}
+
+/* --- not a listed satsang place --- */
+function fillOtherStates() {
+  var sel = document.getElementById('otherState');
+  if (sel.options.length) return;
+  sel.innerHTML = '<option value="">Select State</option>' + STATES.map(function (s) { return '<option value="' + esc(s) + '">' + tc(s) + '</option>'; }).join('');
+}
+function otherNameInput() { dupCheck(); validateOther(); }
+function hideDup() { document.getElementById('dupList').style.display = 'none'; }
+function dupCheck() {
+  var q = document.getElementById('otherName').value.trim(), box = document.getElementById('dupList');
+  var hint = document.getElementById('dupHint');
+  if (q.length < 3) { box.style.display = 'none'; hint.className = 'ohint'; return; }
+  var words = q.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2; });
+  var lq = words.length ? words[0] : q.toLowerCase();
+  var hits = [];
+  for (var i = 0; i < SP_DATA.length && hits.length < 5; i++) { if (SP_DATA[i][0].toLowerCase().indexOf(lq) > -1) hits.push(SP_DATA[i]); }
+  if (!hits.length) { box.style.display = 'none'; hint.className = 'ohint'; return; }
+  hint.className = 'ohint warn';
+  box.innerHTML = '<div class="dup-head">' + hits.length + ' listed Satsang Place' + (hits.length > 1 ? 's match' : ' matches') + ' this name &mdash; use one instead?</div>' +
+    hits.map(function (r) {
+      return '<div class="ac-item" onmousedown="pickAndClose(' + SP_DATA.indexOf(r) + ')">' +
+        '<span class="ac-nm">' + hl(r[0], q) + '</span>' +
+        '<span class="ac-sub">' + esc(tc(r[1])) + ' · ' + esc(tc(r[2])) + '</span>' +
+        '<span class="ac-ty">Use this</span></div>';
+    }).join('');
+  box.style.display = 'block';
+}
+function hideNearest() { document.getElementById('nearList').style.display = 'none'; }
+function nearestInput() {
+  var q = document.getElementById('otherNearest').value.trim(), box = document.getElementById('nearList');
+  if (q.length < 2) { box.style.display = 'none'; return; }
+  var lq = q.toLowerCase(), hits = [];
+  for (var i = 0; i < SP_DATA.length && hits.length < 6; i++) { if (SP_DATA[i][0].toLowerCase().indexOf(lq) === 0) hits.push(SP_DATA[i]); }
+  if (!hits.length) { box.style.display = 'none'; return; }
+  box.innerHTML = hits.map(function (r) {
+    return '<div class="ac-item" onmousedown="setNearest(' + SP_DATA.indexOf(r) + ')">' +
+      '<span class="ac-nm">' + hl(r[0], q) + '</span><span class="ac-sub">' + esc(tc(r[1])) + ' · ' + esc(tc(r[2])) + '</span></div>';
+  }).join('');
+  box.style.display = 'block';
+}
+function setNearest(idx) {
+  var r = SP_DATA[idx];
+  document.getElementById('otherNearest').value = tc(r[0]);
+  var sel = document.getElementById('otherState');
+  if (!sel.value) sel.value = r[2];
+  hideNearest(); validateOther();
+}
+function validateOther() {
+  var n = document.getElementById('otherName').value.trim();
+  var s = document.getElementById('otherState').value;
+  var d = document.getElementById('otherDistrict').value.trim();
+  pending = (n || s || d) ? { other: true, name: n, state: s, district: d, nearest: document.getElementById('otherNearest').value.trim() } : null;
+  var pv = document.getElementById('pvBody');
+  pv.innerHTML = n ? '<b>' + esc(n) + '</b>' + (d || s ? ' &mdash; ' + esc([tc(d), tc(s)].filter(Boolean).join(', ')) : '') : '&mdash;';
+  document.getElementById('otherPreview').classList.toggle('ready', !!(n && s && d));
+  syncBtn();
+}
+function confirmSelection() { chosen = pending; paintChosen(); closePicker(); }
+
+/* ---------- listing ---------- */
+var rows = [
+  { from: 'LUDHIANA-I', loc: 'Other Than Beas', dest: 'Agra-II (Rohta)', sub: 'Agra · Uttar Pradesh · Zone-III', start: '12 Dec 2026', count: 120, status: 'ok' },
+  { from: 'KHANNA', loc: 'Other Than Beas', dest: 'Jhajjar Mela Ground', sub: 'Other Than Listed · Haryana', start: '14 Dec 2026', count: 60, status: 'review' },
+  { from: 'MOGA', loc: 'Major Centre', dest: 'Bhota', sub: 'Major Centre', start: '20 Dec 2026', count: 85, status: 'ok' }
+];
+function renderRows() {
+  document.getElementById('sewaRows').innerHTML = rows.map(function (r, i) {
+    return '<tr><td>' + (i + 1) + '</td><td>' + esc(r.from) + '</td><td>' + esc(r.loc) + '</td>' +
+      '<td>' + esc(r.dest) + '<div class="dest-cell-sub">' + r.sub + '</div></td>' +
+      '<td>' + r.start + '</td><td>' + r.count + '</td>' +
+      '<td><span class="srs-badge ' + (r.status === 'review' ? 'assigned">Needs Mapping' : 'completed">Mapped') + '</span></td></tr>';
+  }).join('');
+  document.getElementById('rowCount').textContent = 'Showing ' + rows.length + ' of ' + rows.length;
+}
+renderRows();
+paintChosen();
+
+</script>
+</body>
+</html>
