@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="prototype-version" content="v1.2 &middot; Phase 1 &middot; 23 Dec 2026">
+<title>Sewa Schedules, Phase 1 &mdash; Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--m:#8B1A14;--md:#6F130E;--tint:#F3E1E1;--bg:#F6F7F9;--bd:#E3E5E8;--tx:#1F2933;--tx2:#5F6B7A;--tx3:#9AA3AE}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .top{background:#fff;border-bottom:3px solid var(--m);padding:20px 24px}
+  .top .in,.wrap{max-width:900px;margin:0 auto}
+  .top .eyebrow{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--tx2);font-weight:700}
+  .top h1{margin:4px 0 4px;font-size:24px;font-weight:500}
+  .top p{margin:0;color:var(--tx2);font-size:13.5px}
+  .wrap{padding:22px 16px 40px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+  a.btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;padding:11px 18px;border-radius:4px;border:1px solid var(--m)}
+  a.btn:hover{background:var(--md)}
+  a.btn.outline{background:#fff;color:var(--m)}
+  a.btn.outline:hover{background:var(--tint)}
+  .card{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .card h2{margin:0 0 10px;font-size:17px;font-weight:500}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  ul,ol{margin:0;padding-left:20px}
+  li{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;padding:9px 10px;border-bottom:2px solid var(--bd);font-weight:700;font-size:13px}
+  td{padding:9px 10px;border-bottom:1px solid #EEF0F2;vertical-align:top}
+  .tw{overflow-x:auto}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:12px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--m);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  figure{margin:0 0 18px}
+  figure:last-child{margin-bottom:0}
+  figure img{max-width:100%;height:auto;border:1px solid var(--bd);border-radius:6px;display:block;margin:0 auto;background:#fff}
+  figcaption{font-size:13px;color:var(--tx2);margin:8px 0 0;text-align:center}
+  .key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--tx2);margin-bottom:14px}
+  .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid}
+  .foot{color:var(--tx3);font-size:12px;text-align:center;margin-top:8px}
+  .muted{color:var(--tx2)}
+  .open-note{background:#fff;border:1px solid var(--bd);border-left:3px solid var(--m);border-radius:6px;padding:14px 18px;font-size:14px;color:var(--tx2);margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="eyebrow">Sewa Schedules &middot; Phase 1 of 3</div>
+  <h1>Sewa Schedules &mdash; creating and circulating the requirement</h1>
+  <p>Overview, flowcharts and prototype &middot; Phase 1 &middot; v1.2 &middot; 23 Dec 2026 &middot; Zonal IT Team</p>
+</div></div>
+
+<div class="wrap">
+
+  <div class="cta">
+    <a class="btn" href="prototype.html" target="_blank" rel="noopener">Open the prototype</a>
+    <a class="btn outline" href="#flowcharts">See the flowcharts</a>
+  </div>
+
+  <div class="open-note">
+    This is a working prototype on sample figures. It is here so you can see how the screens behave and tell us what is wrong before anything is built.
+  </div>
+
+  <div class="card">
+    <h2>What Phase 1 covers</h2>
+    <p>The module is being delivered in three steps, split around how the Sewa Requirement Master &mdash; the existing record the Daily Sewa Report compares attendance against &mdash; gets updated.</p>
+    <div class="tw"><table>
+      <tr><th style="width:26%">Phase</th><th>What it covers</th></tr>
+      <tr><td><b>1 &mdash; this prototype</b></td><td>Creating, finalising and circulating schedules; allotment down to States, Areas and Satsang Places; balancing; reports; and an <b>SRM worksheet</b> shaped like the Master's own entry grid. The Master is updated by hand from that sheet.</td></tr>
+      <tr><td>1.5</td><td>The module reads the Master and flags where the two disagree. Still no writing.</td></tr>
+      <tr><td>2</td><td>The Master is updated automatically.</td></tr>
+    </table></div>
+    <p class="muted" style="margin-top:10px">Phase 1 touches nothing already in production, which is why it can go first.</p>
+  </div>
+
+  <div class="card">
+    <h2>What is being added</h2>
+    <p>Sewadar requirements for a period are prepared today in spreadsheets, passed around by mail, and typed back into the system afterwards. There is no single place where the Zonal Office can see what has been asked of which state and area, no record of what changed when a figure was revised, and no way to produce the same statement twice.</p>
+    <p>This module lets the Zonal Office build the requirement on screen instead &mdash; pick where the sewa is for, say how often it runs, allocate numbers down the Zone &rarr; State &rarr; Area &rarr; Satsang Place tree, and circulate it. Every schedule keeps its own history, so a revision never quietly rewrites what was issued earlier.</p>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Say where the sewa is for.</b> Beas, a Major Centre, or somewhere else &mdash; a Satsang Place, or a location written in by hand. What you are asked for next depends on this choice.</li>
+      <li><b>Say how often it runs.</b> By season, once over a date window, weekly on set days, or monthly on set dates. The columns on the allocation table change to match.</li>
+      <li><b>Allocate the numbers.</b> Open the tree and type a figure against whichever level you want &mdash; a whole state, one area, or a single Satsang Place. Gents and Ladies are separate boxes; the levels above total up on their own.</li>
+      <li><b>Check the summary.</b> The figure shown is the most sewadars on the ground at one time, not a total of everyone who passes through, so staggered turns are not double counted.</li>
+      <li><b>Finalise, then circulate.</b> Finalising fixes the figures; circulating is the separate act of sending them out. A revision issues a new version and marks the earlier one superseded.</li>
+      <li><b>The states and areas allot.</b> A State signs in and splits its figure across its Areas; an Area splits across its Satsang Places. A split is only accepted when it comes to exactly the figure given.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Rules at a glance</h2>
+    <div class="tw"><table>
+      <tr><th style="width:36%">Rule</th><th>What it means</th></tr>
+      <tr><td>One department, one destination per schedule</td><td>A schedule covers a single department at a single place. Two departments at the same programme are two schedules.</td></tr>
+      <tr><td>A figure is typed at one level only</td><td>On any branch of the tree you type the number either at state level or at area level or at Satsang Place level &mdash; not at two of them. Levels above are totals and cannot be typed into.</td></tr>
+      <tr><td>Seasons are the Beas programme periods</td><td>Lean 211 days &middot; Active-1 39 days &middot; Active-2 49 days &middot; Peak-1 27 days &middot; Peak-2 39 days &mdash; 365 days in all. No other seasons exist; anything else runs on dates.</td></tr>
+      <tr><td>A season figure is a daily strength</td><td>It is the number to be present on <i>each day</i> of that season. Season columns are alternatives and are never added together.</td></tr>
+      <tr><td>Dated schedules show the peak, not the sum</td><td>Where turns overlap, the headline is the most on the ground at one time. Adding separate windows together would overstate it.</td></tr>
+      <tr><td>Gents and Ladies are optional</td><td>Both boxes are offered; filling only one is allowed. The Allotted figure is worked out from what is entered.</td></tr>
+      <tr><td>Status is derived, not chosen</td><td>Draft &rarr; Finalised &rarr; Circulated &rarr; In force &rarr; Completed. Only a Draft can be deleted.</td></tr>
+      <tr><td>A split must be exact</td><td>A State's split across its Areas, and an Area's across its Satsang Places, has to come to exactly the figure it was given. Anything short or over is refused.</td></tr>
+      <tr><td>Deadlines prompt, they do not lock</td><td>States 21 days before the sewa starts, Areas 10 days before. A row reads Pending, Done or Overdue; nothing is blocked, and the Zonal Office can allot on behalf of any level.</td></tr>
+      <tr><td>Each level sees only its own work</td><td>A State sees the circulated schedules carrying a row for it, an Area the same for itself. Neither sees drafts, and neither can issue a schedule.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Knowing what a unit already carries</h2>
+    <p>The same area is asked for sewadars by several schedules at once, and until now there was no way to see that while allocating. Under every figure you type, the screen shows what that unit is <b>already</b> carrying for the same period &mdash; season by season, or the heaviest single day of the dates chosen. Clicking the figure lists the schedules it comes from.</p>
+    <p>That panel only reports. Moving numbers between schedules is a job of its own, so it has its own screen: <b>Balancing</b> shows every unit's total load for a chosen season or date window, heaviest first, so areas can be compared and a figure changed in the schedule it belongs to.</p>
+  </div>
+
+  <div class="card">
+    <h2>Getting the figures into the Master</h2>
+    <p>In Phase 1 the Sewa Requirement Master is updated by hand, so the module produces a sheet shaped exactly like its entry grid: one row per Area, one column per sewa name, with the column totals the Master shows in brackets. Pick a department, a year and a period &mdash; a season, or one of the date windows the schedules actually use &mdash; and the figures are ready to be typed in or exported.</p>
+    <p>Two things it will not let you get wrong. A State's figure only appears once that State has split it to its Areas, because the Master holds Area rows; anything still pending is listed separately below the sheet. And an area name the master does not hold is marked <b>not in AMS</b>, so it is matched by hand rather than entered against the wrong row.</p>
+  </div>
+
+  <div class="card" id="flowcharts">
+    <h2>Flowcharts</h2>
+    <div class="key">
+      <span><i style="background:#8B1A14;border-color:#6F130E"></i>Something the Zonal Office does</span>
+      <span><i style="background:#F3E1E1;border-color:#8B1A14"></i>A choice that changes what comes next</span>
+      <span><i style="background:#EEF0F2;border-color:#9AA3AE"></i>Done by the system on its own</span>
+    </div>
+    <figure>
+      <a href="flowcharts/1-creating-a-schedule.png" target="_blank" rel="noopener">
+        <img src="flowcharts/1-creating-a-schedule.png" alt="Flowchart: creating a sewa schedule, from choosing the destination to circulating it" loading="lazy"></a>
+      <figcaption>1 &mdash; Creating a schedule. The destination decides what is asked for next; the frequency decides what the allocation table looks like.</figcaption>
+    </figure>
+    <figure>
+      <a href="flowcharts/2-schedule-status.png" target="_blank" rel="noopener">
+        <img src="flowcharts/2-schedule-status.png" alt="Flowchart: the statuses a schedule moves through, from Draft through Finalised and Circulated to Completed, and what happens on a revision" loading="lazy"></a>
+      <figcaption>2 &mdash; What happens to a schedule over its life. Finalising fixes the figures; circulating sends them out; a revision leaves the earlier version on record as superseded.</figcaption>
+    </figure>
+    <figure>
+      <a href="flowcharts/3-allotment-chain.png" target="_blank" rel="noopener">
+        <img src="flowcharts/3-allotment-chain.png" alt="Flowchart: how a circulated figure is split down from the Zonal Office to a State, an Area and its Satsang Places, with deadlines" loading="lazy"></a>
+      <figcaption>3 &mdash; How a circulated figure travels down. Where the Zonal Office typed at Area level there is no State step; the split must be exact at every level.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h2>Try the prototype</h2>
+    <p>Open it, go to <b>Sewa Schedules</b>, and use <b>New Schedule</b> to build one of your own &mdash; try a season schedule for Beas and a dated one for a Major Centre, and compare how the allocation table changes. The register lists what already exists, with view, revise, print and delete on each row.</p>
+    <p>The <b>SRM Worksheet</b> tab is where the figures come out in the Master's own shape. To see the other side of it, use <b>Working as</b> at the top right. Pick a State to land on its Allotment list and split a figure across its Areas, then pick an Area to split across its Satsang Places. The Zonal Office's own <b>Allotment</b> tab shows who has finished and who has not.</p>
+    <p class="muted">Everything in it is sample data. The area and Satsang Place lists are the real master, but every figure is made up. The <b>Reports</b> tab is a work in progress and is shown only to give a sense of direction &mdash; the reports for Major Centres and for sewa away from Beas are still being designed, and how these figures feed back into the Sewa Requirement Master is still being worked out.</p>
+    <div class="cta" style="margin:14px 0 0">
+      <a class="btn" href="prototype.html" target="_blank" rel="noopener">Open the prototype</a>
+    </div>
+  </div>
+
+  <p class="foot">Shared for review &middot; sample data only &middot; Phase 1 &middot; v1.2 &middot; 23 Dec 2026</p>
+
+</div>
+</body>
+</html>
